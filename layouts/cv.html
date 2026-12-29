@@ -1,0 +1,14 @@
+{{ define "main" }}
+  <article class="cv">
+    <h1>{{ site.Home.Title }}</h1>
+    {{ .Content }}
+    <div class="downloads">
+      {{ range hugo.Sites }}
+        {{ $path := printf "/cv/gg-%s.pdf" .Language.Lang }}
+        {{ if fileExists (printf "static%s" $path) }}
+          <a download href="{{ $path }}" lang="{{ .Language.Locale }}">{{ .Language.Label }} (PDF)</a>
+        {{ end }}
+      {{ end }}
+    </div>
+  </article>
+{{ end }}
