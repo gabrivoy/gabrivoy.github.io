@@ -1,74 +1,131 @@
 # ~gg
 
-Gabriel Ribeiro Gomes's personal site at [gabrivoy.github.io](https://gabrivoy.github.io/). Hugo builds English at `/` and Brazilian Portuguese at `/pt/`. Use Hugo 0.173.2 to match the Pages workflow.
+[English site](https://gabrivoy.github.io/) · [Site em português](https://gabrivoy.github.io/pt/) · [Ler este guia em português](README.pt-BR.md)
 
-## Develop
+I'm Gabriel Ribeiro Gomes, **gg** to friends and [gabrivoy](https://github.com/gabrivoy) online. In my terminal, `~` stands for my home directory. This is my home on the internet.
+
+I wanted a place where a technical note and a reflection on a book could live side by side. I write in English and Brazilian Portuguese. Each piece can have its own language, photos, and other files, all in one folder.
+
+[![The English homepage in dark mode, with the ~gg mark, portrait and biography](docs/home-en.png)](https://gabrivoy.github.io/)
+
+[Run locally](#run-locally) · [Edit the site](#edit-the-site) · [Write a post](#write-a-post) · [Translate](#translate) · [Publish](#publish)
+
+## Run locally
+
+[Hugo](https://gohugo.io/) reads the Markdown in `content/`, combines it with templates from `layouts/`, and writes a static site to `public/`. Hugo is the only build dependency. The Pages workflow uses version **0.173.2**.
+
+Run these commands from the repository root.
 
 ```sh
+hugo version
 hugo server -D
 ```
 
-Open [localhost:1313](http://localhost:1313/). Omit `-D` to hide drafts. For a clean production preview, stop the server and run the following command.
+Open [English](http://localhost:1313/) or [Português](http://localhost:1313/pt/). Leave the terminal running, edit a Markdown file, and save. The browser reloads automatically.
 
-```sh
-hugo --minify --cleanDestinationDir --panicOnWarning --printI18nWarnings --printPathWarnings
-```
-
-Hugo writes to `public/`. Git ignores this output, `_resources/`, build caches, the Hugo lock and the local `cv/` directory.
-
-## Write and publish
-
-Run one of these commands from the repository root, replacing `slug` with a short, stable name.
-
-```sh
-hugo new content content/en/technical/slug/index.md
-hugo new content content/pt/personal/slug/index.md
-hugo new content content/en/projects/slug/index.md
-```
-
-Edit the generated Markdown. Its folder is a Hugo leaf bundle. Keep images and other files beside `index.md`. A section's `_index.md` controls its title and description.
-
-| Field | Use |
+| Task | Command |
 | --- | --- |
-| `title` | Page heading and listing link |
-| `date` | Publication date in ISO 8601, with an optional time and offset |
-| `lastmod` | Optional revision date, displayed when later than `date` |
-| `description` | Short summary for listings and search results |
-| `tags` | YAML list of tag names, or `[]` |
-| `draft` | Starts as `true`. Set to `false` when ready |
-| `cover`, `coverAlt` | Optional bundle image filename and its alternative text |
+| Preview drafts | `hugo server -D` |
+| Preview published content only | `hugo server` |
+| Stop the server | `Ctrl+C` |
+| Build the static site | `hugo --minify` |
 
-Use Markdown headings starting at `##`, images such as `![Description](photo.jpg)`, and links such as `[Download](file.pdf)`. Hugo's built-in figure shortcode supports captions. Use Personal for reflections, reviews and photography. Add only real projects. Projects appears in a language's menu once that language has a published entry.
+## Edit the site
 
-Preview the page, check links and media, change `draft` to `false`, then run the production build. Future dates stay hidden until a build runs after the publication time. The default time zone is São Paulo. Publishing requires no template edits.
+| What to edit | English | Português |
+| --- | --- | --- |
+| Introduction, biography and profile links | [Home](content/en/_index.md) | [Início](content/pt/_index.md) |
+| Technical writing | [Technical](content/en/technical/) | [Técnico](content/pt/technical/) |
+| Reflections, reviews and photos | [Personal](content/en/personal/) | [Pessoal](content/pt/personal/) |
+| Project entries | [Projects](content/en/projects/) | [Projetos](content/pt/projects/) |
+| Web CV | [CV](content/en/cv.md) | [CV](content/pt/cv.md) |
+| Interface labels | [en.toml](i18n/en.toml) | [pt.toml](i18n/pt.toml) |
 
-## Tags and translations
+**Home.** The YAML between the first two `---` lines is called front matter. Edit `subtitle`, `nickname`, and `lead` for the introduction beside the portrait. The biography follows the second `---`. The homepage ends with personal interests. Keep the spelling **Brasil** in both languages.
 
-Use the same spelling and case for each tag in both languages, for example `tags: [AI, Python]`. Hugo derives the tag URLs from those names. Filters show the current language and section only. All returns to the section. When two sections share a tag, links select a section on the same Hugo term page with a URL fragment and CSS. No tag registry is needed.
+**CV.** The web pages and downloads are independent. To update a download, replace the [English PDF](static/cv/gg-en.pdf) or [Portuguese PDF](static/cv/gg-pt.pdf). Hugo shows each link only if its file exists. Keep LaTeX sources and any local build tools in the ignored `cv/` directory. Back them up separately.
 
-To translate an entry, create the matching bundle under the other language directory. For different paths, give both files the same `translationKey`. Translate the prose, description and alternative text. A missing article translation sends the flag link to the corresponding section. Interface text lives in `i18n/`.
+On a machine with the private CV sources, Tectonic, and the local build script, run `sh cv/build.sh` from the repository root to refresh both PDFs. A fresh clone uses the committed files directly.
 
-Each writing section has its own feed at `index.xml`, including under `/pt/`. Entries appear newest first.
+## Write a post
 
-## Home and CV
+1. **Create a draft.** Choose one command and replace `my-slug` with a short, stable URL name. The first command creates a page at `/technical/my-slug/`.
 
-Edit `content/en/_index.md` and `content/pt/_index.md` for the homepages. The nickname field accepts Markdown links. The GitHub and Instagram fields supply the footer links. Keep the introduction and portrait together. End the biography with personal interests and jiu-jitsu. Always spell Brasil with an S.
+   ```sh
+   hugo new content content/en/technical/my-slug/index.md
+   hugo new content content/pt/personal/my-slug/index.md
+   hugo new content content/en/projects/my-slug/index.md
+   ```
 
-The browser pages use `content/en/cv.md` and `content/pt/cv.md`. Keep these concise. Add verified publications under a Markdown heading when available.
+2. **Edit the new `index.md`.** Hugo fills in the title and date from the [default archetype](archetypes/default.md). Use `index.md` for an entry and `_index.md` for a section or the homepage.
 
-The full downloads are `static/cv/gg-en.pdf` and `static/cv/gg-pt.pdf`. Replace the corresponding PDF when the full CV changes. Check the document and its contact details before committing. Hugo shows a link only when its file exists at build time.
+   ```markdown
+   ---
+   title: "Post title"
+   date: 2026-01-15
+   description: "A short summary for readers and search engines."
+   tags: [Python, AI]
+   draft: true
+   ---
 
-Keep LaTeX sources and local build tools in the ignored `cv/` directory at the project root. Back them up separately. GitHub Pages uses the committed PDFs directly.
+   Start with a paragraph.
 
-## Design and files
+   ## A section
 
-- `_resources/` holds the approved reference files outside Hugo's publish paths. The prototype determines the visual design. [Steph Ango](https://stephango.com/) inspired the simple writing indexes.
-- `assets/portrait.png` is a copy of the cropped source. Hugo generates a smaller WebP without cropping. Replace this copy when changing the photo.
-- `static/` contains the option 5 SVG mark and favicon, local Space Grotesk and DM Sans fonts with their licenses, CSS, PDFs and the theme switcher. JavaScript only manages the theme.
-- `layouts/` contains the shared page shell, templates and reusable partials. Keep the cream and green palette, readable line lengths and sparse navigation.
+   Use **bold**, *italics*, and [links](https://gohugo.io/).
+   ```
 
-## Deployment
+   Use the actual publication date. For a revision, add `lastmod` with a later date. Use `tags: []` for an untagged post.
 
-The intended repository is `gabrivoy/gabrivoy.github.io`. When ready to deploy, connect the local project to the correct repository and select **Settings → Pages → Build and deployment → Source → GitHub Actions**. See the [Hugo Pages guide](https://gohugo.io/host-and-deploy/deploy-to-github-pages/).
+3. **Add media.** The folder containing `index.md` is a Hugo page bundle. Put files beside the Markdown and reference them with relative paths. For a cover, add `cover: cover.jpg` and a descriptive `coverAlt` to the front matter.
 
-An authorized push to `main` or a manual run of `.github/workflows/pages.yml` builds the site and deploys only `public/`. Review source files before pushing. Files outside `public/` may still be visible in a public Git repository. Check the Actions run and both live homepages after deployment.
+   ```markdown
+   ![Describe the photograph](photo.jpg)
+
+   [Download the attachment](attachment.pdf)
+   ```
+
+4. **Preview and check the links.** Technical and Personal list posts newest first. Each has its own RSS feed at `index.xml`. Projects joins the menu once the first project in that language is published.
+
+### Tags
+
+A new tag appears automatically when a post using it is published. Keep the same tag names and spelling across languages. Hugo builds the tag pages. Each filter shows only the current section and language, even when two sections share a tag. **All** returns to the unfiltered section.
+
+## Translate
+
+Create the same bundle under the other language directory. Hugo pairs these files automatically.
+
+```text
+content/en/technical/my-slug/index.md
+content/pt/technical/my-slug/index.md
+```
+
+Translate the title, description, body, and image descriptions. To use different slugs, set the same `translationKey` in both files. Translations are optional. If a post exists in only one language, the other flag opens the corresponding section.
+
+## Publish
+
+1. Set `draft: false`. Future posts appear on the first build after their publication time. The site uses the São Paulo time zone.
+2. Stop the preview server and run a clean production build.
+
+   ```sh
+   hugo --minify --cleanDestinationDir --panicOnWarning --printI18nWarnings --printPathWarnings
+   ```
+
+3. Review the changes. Stage only the intended bundle, including its media.
+
+   ```sh
+   git status --short
+   git add content/en/technical/my-slug/
+   git diff --cached
+   git commit -m "feat(technical): publish my-slug"
+   ```
+
+4. For the first deployment, select **Settings → Pages → Build and deployment → Source → GitHub Actions** in the GitHub repository. When ready to publish, `git push origin main` triggers the [Pages workflow](.github/workflows/pages.yml). It can also run manually. Check the Actions run and both language versions after deployment.
+
+Only `public/` is deployed. Git ignores that folder, the build cache, the Hugo lock, and local reference files in `_resources/`. Everything committed to a public repository is still publicly readable.
+
+## Design notes
+
+The homepage is a short introduction. The writing indexes take inspiration from [Steph Ango](https://stephango.com/). The [templates](layouts/) and [CSS](static/style.css) use local Space Grotesk and DM Sans fonts, the [~gg mark](static/images/gg.svg), and a cream and green palette. Hugo resizes the [portrait](assets/portrait.png) without cropping it.
+
+The site opens in dark mode. The only [JavaScript](static/theme.js) handles the theme switch and remembers the reader's choice. Navigation, language links, tag filters, and RSS work without it.
