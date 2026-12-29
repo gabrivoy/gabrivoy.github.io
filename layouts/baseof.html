@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  <title>~gg</title>
+  <meta property="og:title" content="{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}">
   <meta name="description" content="{{ or .Description .Title }}">
   <meta name="theme-color" content="#f5f2e9">
   <link rel="canonical" href="{{ .Permalink }}">
