@@ -128,9 +128,10 @@ figcaption { font-size: 12px; color: var(--secondary); padding-top: 7px; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) 196px;
   gap: 56px;
-  padding-bottom: 30px;
+  padding-bottom: 20px;
 }
 
+.intro > div { align-self: center; }
 .intro h1 { font-size: clamp(2.5rem, 5.6vw, 3.9rem); }
 .subtitle {
   font-size: 13px;
@@ -185,7 +186,7 @@ footer strong { color: var(--text); }
   .languages { padding: 2px; }
   .languages a { width: 27px; height: 24px; font-size: 14px; }
   main { padding-top: 36px; }
-  .intro { grid-template-columns: minmax(0, 1fr) 132px; gap: 20px; padding-bottom: 25px; }
+  .intro { grid-template-columns: minmax(0, 1fr) 132px; gap: 20px; }
   .lead { font-size: 18px; }
 }
 
