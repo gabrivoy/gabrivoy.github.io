@@ -6,7 +6,7 @@ layout: cv
 
 Senior Machine Learning Engineer based in Rio de Janeiro, Brasil. I have over seven years of experience building production systems for predictive maintenance, time-series modeling, and anomaly detection. My recent work focuses on conversational search, recommendation, and retrieval.
 
-[github.com/gabrivoy](https://github.com/gabrivoy)
+[github.com/gabrivoy](https://github.com/gabrivoy) · Want a PDF copy of my CV? [Email me](mailto:ribeiroggabriel@gmail.com).
 
 ## Experience
 

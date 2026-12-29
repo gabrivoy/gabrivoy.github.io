@@ -6,7 +6,7 @@ layout: cv
 
 Sou engenheiro sênior de machine learning no Rio de Janeiro, Brasil. Há mais de sete anos desenvolvo sistemas de manutenção preditiva, modelagem de séries temporais e detecção de anomalias para uso em produção. Meu trabalho mais recente se concentra em busca conversacional, recomendação e recuperação de informação.
 
-[github.com/gabrivoy](https://github.com/gabrivoy)
+[github.com/gabrivoy](https://github.com/gabrivoy) · Quer meu CV em PDF? [Me mande um e-mail](mailto:ribeiroggabriel@gmail.com).
 
 ## Experiência profissional
 

@@ -43,9 +43,7 @@ Open [English](http://localhost:1313/) or [Português](http://localhost:1313/pt/
 
 **Home.** The YAML between the first two `---` lines is called front matter. Edit `subtitle`, `nickname`, and `lead` for the introduction beside the portrait. The biography follows the second `---`. The homepage ends with personal interests. Keep the spelling **Brasil** in both languages.
 
-**CV.** The web pages and downloads are independent. To update a download, replace the [English PDF](static/cv/gg-en.pdf) or [Portuguese PDF](static/cv/gg-pt.pdf). Hugo shows each link only if its file exists. Keep LaTeX sources and any local build tools in the ignored `cv/` directory. Back them up separately.
-
-On a machine with the private CV sources, Tectonic, and the local build script, run `sh cv/build.sh` from the repository root to refresh both PDFs. A fresh clone uses the committed files directly.
+**CV.** The public CV lives in Markdown. Each language version includes an email link for requesting a PDF. Keep the full PDFs, LaTeX sources, and build tools in the ignored root `cv/` directory. Back them up separately. Hugo copies everything in `static/` to the site, so keep private files outside it.
 
 ## Write a post
 

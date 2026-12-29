@@ -59,7 +59,7 @@ a:hover, a[aria-current] { text-decoration: underline 2px; }
 .skip { position: absolute; top: -5em; background: var(--bg); }
 .skip:focus { top: 0; }
 
-header, footer, .menu, .controls, nav, .downloads {
+header, footer, .menu, .controls, nav {
   display: flex;
   align-items: center;
   gap: 20px;
@@ -77,8 +77,8 @@ header { padding: 38px 0 20px; border-bottom: 1px solid var(--rule); }
   mask: url("images/gg.svg") center / contain no-repeat;
 }
 
-nav, .downloads { flex-wrap: wrap; gap: 8px 21px; }
-nav a, .downloads, .rss { font-size: 14px; font-weight: 700; }
+nav { flex-wrap: wrap; gap: 8px 21px; }
+nav a, .rss { font-size: 14px; font-weight: 700; }
 header nav a { color: var(--secondary); }
 .controls { gap: 7px; }
 button, .languages {
@@ -148,7 +148,7 @@ figcaption { font-size: 12px; color: var(--secondary); padding-top: 7px; }
 
 article, .archive { max-width: 710px; }
 article { font-size: 18px; }
-article > img, article nav, .downloads { margin-top: 2em; }
+article > img, article nav { margin-top: 2em; }
 article > img { margin-bottom: 2em; }
 pre, code { background: var(--paper); font-size: .92em; }
 pre { padding: 1em; overflow: auto; }
@@ -206,7 +206,7 @@ footer strong { color: var(--text); }
 @page { size: A4; margin: 18mm 20mm; }
 
 @media print {
-  header, footer, .skip, .downloads { display: none; }
+  header, footer, .skip { display: none; }
   body { width: auto; background: white; color: #30392d; }
   main { padding: 0; }
   article { font-size: 10.5pt; line-height: 1.4; }

@@ -43,9 +43,7 @@ Abra a página em [português](http://localhost:1313/pt/) ou [inglês](http://lo
 
 **Página inicial.** O bloco YAML entre as duas primeiras linhas com `---` se chama *front matter*. Edite `subtitle`, `nickname` e `lead` para mudar a apresentação ao lado da foto. A biografia começa depois do segundo `---` e termina com os interesses pessoais. Escreva **Brasil** com S nos dois idiomas.
 
-**CV.** As páginas em Markdown e os arquivos para download são independentes. Para atualizar um download, substitua o [PDF em português](static/cv/gg-pt.pdf) ou o [PDF em inglês](static/cv/gg-en.pdf). Cada link só aparece se o arquivo existir. Guarde os fontes LaTeX e as ferramentas de compilação local na pasta `cv/`, ignorada pelo Git. Faça um backup separado.
-
-Na máquina com os fontes privados, o Tectonic e o script local, rode `sh cv/build.sh` na raiz do projeto para atualizar os dois PDFs. Quem clonar o repositório já terá os PDFs prontos.
+**CV.** O currículo público fica em Markdown. Cada versão tem um link para pedir o PDF por e-mail. Guarde os PDFs completos, os fontes LaTeX e as ferramentas de compilação em `cv/` na raiz do projeto. O Git ignora essa pasta, então faça um backup separado. Mantenha os arquivos privados fora de `static/`, pois o Hugo copia todo o conteúdo dessa pasta para o site.
 
 ## Escrever um texto
 
