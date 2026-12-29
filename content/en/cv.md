@@ -4,7 +4,7 @@ description: Gabriel Ribeiro Gomes · Senior Machine Learning Engineer in Rio de
 layout: cv
 ---
 
-Senior Machine Learning Engineer based in Rio de Janeiro, Brasil. I have over seven years of experience building production systems for predictive maintenance, time-series modeling, and anomaly detection. My recent work focuses on conversational search, recommendation, and retrieval.
+I'm a Senior Machine Learning Engineer based in Rio de Janeiro, Brasil, with over seven years of experience. I build generative AI products for education. My work includes conversational search for teaching materials and AI agents that help educators design learning pathways.
 
 [github.com/gabrivoy](https://github.com/gabrivoy) · Want a PDF copy of my CV? [Email me](mailto:ribeiroggabriel@gmail.com).
 
