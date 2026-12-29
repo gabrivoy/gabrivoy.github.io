@@ -1,6 +1,6 @@
 ---
 title: Gabriel Ribeiro Gomes
-description: Gabriel Ribeiro Gomes — AI/ML engineer, researcher, and curious human based in Rio de Janeiro, Brasil. My home on the internet.
+description: AI/ML engineer, researcher, and curious human based in Rio de Janeiro, Brasil.
 subtitle: My `~` on the internet.
 nickname: gg to friends, [gabrivoy](https://github.com/gabrivoy) on the internet.
 lead: I'm an AI/ML engineer and researcher based in Rio de Janeiro, Brasil.
