@@ -1,0 +1,18 @@
+{{ define "main" }}
+  <div class="intro">
+    <div>
+      <p class="subtitle">{{ .Params.subtitle }}</p>
+      <h1>{{ .Title }}</h1>
+      <p class="alias">{{ .Params.nickname }}</p>
+      <p class="lead">{{ .Params.lead }}</p>
+      <a class="github" href="{{ .Params.github }}">GitHub ↗</a>
+    </div>
+    <figure>
+      {{ with (resources.Get "portrait.png").Resize "588x webp q90" }}
+        <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Params.portraitAlt }}">
+      {{ end }}
+      <figcaption>{{ .Params.location }}</figcaption>
+    </figure>
+  </div>
+  <div class="bio">{{ .Content }}</div>
+{{ end }}

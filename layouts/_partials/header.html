@@ -1,0 +1,14 @@
+<header>
+  <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="~gg, {{ T "home" }}"></a>
+  <div class="menu">
+    {{ partial "navigation.html" . }}
+    <div class="controls">
+      {{ partial "theme.html" . }}
+      {{ if eq .Kind "term" }}
+        {{ range .RegularPages.GroupBy "Section" }}{{ partial "languages.html" .Key }}{{ end }}
+      {{ else }}
+        {{ partial "languages.html" .Section }}
+      {{ end }}
+    </div>
+  </div>
+</header>

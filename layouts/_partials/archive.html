@@ -1,0 +1,17 @@
+<section class="archive" id="{{ .section.Section }}">
+  <h1>{{ .section.Title }}</h1>
+  {{ .section.Content }}
+  {{ with .section.OutputFormats.Get "rss" }}
+    {{ partial "filters.html" $ }}
+  {{ end }}
+  {{ range .pages.ByDate.Reverse }}
+    <div class="entry">
+      {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>{{ end }}
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    </div>
+  {{ else }}
+    <p>{{ T "empty" }}</p>
+  {{ end }}
+  {{ with .section.OutputFormats.Get "rss" }}<a class="rss" href="{{ .RelPermalink }}">RSS</a>{{ end }}
+</section>

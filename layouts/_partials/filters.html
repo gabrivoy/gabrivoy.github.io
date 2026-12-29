@@ -1,0 +1,8 @@
+<nav class="filters" aria-label="{{ T "tags" }}">
+  <a href="{{ .section.RelPermalink }}"{{ if not .term }} aria-current="page"{{ end }}>{{ T "all" }}</a>
+  {{ range site.Taxonomies.tags.Alphabetical }}
+    {{ if where .Pages "Section" $.section.Section }}
+      <a href="{{ .Page.RelPermalink }}#{{ $.section.Section }}"{{ if eq .Page $.term }} aria-current="page"{{ end }}>{{ .Page.Title }}</a>
+    {{ end }}
+  {{ end }}
+</nav>

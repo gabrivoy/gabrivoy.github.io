@@ -1,0 +1,14 @@
+<nav class="languages" aria-label="{{ T "language" }}" data-section="{{ . }}">
+  {{ range sort hugo.Sites "Language.Weight" "desc" }}
+    {{ $translation := index (where page.AllTranslations "Lang" .Language.Lang) 0 }}
+    {{ if and $translation (eq page.Kind "term") (not (where $translation.RegularPages "Section" $)) }}
+      {{ $translation = false }}
+    {{ end }}
+    {{ $target := or $translation (.GetPage $) .Home }}
+    {{ $label := .Language.Label }}
+    {{ if not $translation }}{{ $label = printf "%s · %s" $label $target.Title }}{{ end }}
+    <a href="{{ $target.RelPermalink }}{{ if eq $target.Kind "term" }}#{{ $ }}{{ end }}"
+      lang="{{ .Language.Locale }}" aria-label="{{ $label }}" title="{{ $label }}"
+      {{ if eq page.Lang .Language.Lang }}aria-current="page"{{ end }}>{{ if eq .Language.Lang "pt" }}🇧🇷{{ else }}🇺🇸{{ end }}</a>
+  {{ end }}
+</nav>

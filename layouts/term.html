@@ -1,0 +1,5 @@
+{{ define "main" }}
+  {{ range .RegularPages.GroupBy "Section" }}
+    {{ partial "archive.html" (dict "section" (site.GetPage .Key) "pages" .Pages "term" $) }}
+  {{ end }}
+{{ end }}
