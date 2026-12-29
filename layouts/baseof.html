@@ -4,8 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>~gg</title>
+  {{ $description := or .Description .Title }}
+  <meta name="description" content="{{ $description }}">
   <meta property="og:title" content="{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}">
-  <meta name="description" content="{{ or .Description .Title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ "images/share.png" | absURL }}">
+  <meta property="og:image:alt" content="~gg">
   <meta name="theme-color" content="#20241f">
   <link rel="canonical" href="{{ .Permalink }}">
   {{ range .AllTranslations }}
