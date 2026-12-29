@@ -15,6 +15,6 @@ Na [Shape Digital](https://www.shapedigital.com/), desenvolvi e escalei modelos 
 
 Antes disso, trabalhei na [MODEC](https://www.modec.com.br/) e no [Media Tech Lab da Globo](https://www.globo.com/).
 
-Faço mestrado em Informática na PUC-Rio e sou formado em Engenharia Elétrica pela UFRJ. Tenho especial interesse em modelos de linguagem, recuperação de informação e sistemas de recomendação.
+Faço mestrado em Informática na [PUC-Rio](https://www.inf.puc-rio.br/) e sou formado em Engenharia Elétrica pela [UFRJ](https://dee.ufrj.br/). Tenho especial interesse em modelos de linguagem, recuperação de informação e sistemas de recomendação.
 
 Fora do trabalho, gosto de assistir a filmes e séries com minha linda esposa, jogar videogame, tocar guitarra, ler, explorar questões de fé e teologia e praticar jiu-jitsu.

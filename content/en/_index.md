@@ -15,6 +15,6 @@ Previously, at [Shape Digital](https://www.shapedigital.com/), I built and scale
 
 Before that, I worked at [MODEC](https://www.modec.com.br/) and [Globo's Media Tech Lab](https://www.globo.com/).
 
-I'm pursuing an M.Sc. in Computer Science at PUC-Rio, after earning a degree in Electrical Engineering at UFRJ. I'm particularly interested in language models, information retrieval, and recommender systems.
+I'm pursuing an M.Sc. in Computer Science at [PUC-Rio](https://www.inf.puc-rio.br/), after earning a degree in Electrical Engineering at [UFRJ](https://dee.ufrj.br/). I'm particularly interested in language models, information retrieval, and recommender systems.
 
 Outside of work, I enjoy watching movies and TV shows with my beautiful wife, gaming, playing guitar, reading, exploring questions of faith and theology, and jiu-jitsu.
