@@ -7,3 +7,6 @@
 /cv/
 /static/cv/
 .DS_Store
+.env
+.env.*
+!.env.example
