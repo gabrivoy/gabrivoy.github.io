@@ -5,7 +5,6 @@
       <h1>{{ .Title }}</h1>
       <p class="alias">{{ .RenderString .Params.nickname }}</p>
       <p class="lead">{{ .Params.lead }}</p>
-      <a class="github" href="{{ .Params.github }}">GitHub ↗</a>
     </div>
     <figure>
       {{ with (resources.Get "portrait.png").Resize "588x webp q90" }}
