@@ -1,0 +1,27 @@
+baseURL = 'https://gabrivoy.github.io/'
+title = 'Gabriel Ribeiro Gomes (~gg)'
+defaultContentLanguage = 'en'
+timeZone = 'America/Sao_Paulo'
+disableKinds = ['taxonomy']
+
+[languages.en]
+contentDir = 'content/en'
+locale = 'en-US'
+label = 'English (US)'
+weight = 1
+
+[languages.pt]
+contentDir = 'content/pt'
+locale = 'pt-BR'
+label = 'Português (Brasil)'
+weight = 2
+
+[taxonomies]
+tag = 'tags'
+
+[outputs]
+home = ['HTML']
+term = ['HTML']
+
+[markup.goldmark.extensions.typographer]
+disable = true

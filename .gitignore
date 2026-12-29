@@ -1,0 +1,8 @@
+/_resources/
+/public/
+/resources/
+/.cache/
+/.hugo_build.lock
+/hugo_stats.json
+/static/cv/*.pdf
+.DS_Store
