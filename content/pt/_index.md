@@ -1,6 +1,6 @@
 ---
 title: Gabriel Ribeiro Gomes
-description: Gabriel Ribeiro Gomes — engenheiro e pesquisador de IA e machine learning, curioso por natureza, do Rio de Janeiro, Brasil. Minha casa na internet.
+description: Engenheiro de IA/ML, pesquisador e curioso por natureza. Moro no Rio de Janeiro, Brasil.
 subtitle: Meu `~` na internet.
 nickname: gg para os amigos, [gabrivoy](https://github.com/gabrivoy) na internet.
 lead: Sou engenheiro de IA/ML e pesquisador. Moro no Rio de Janeiro, Brasil.
