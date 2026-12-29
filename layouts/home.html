@@ -1,7 +1,7 @@
 {{ define "main" }}
   <div class="intro">
     <div>
-      <p class="subtitle">{{ .Params.subtitle }}</p>
+      <p class="subtitle">{{ .RenderString .Params.subtitle }}</p>
       <h1>{{ .Title }}</h1>
       <p class="alias">{{ .RenderString .Params.nickname }}</p>
       <p class="lead">{{ .Params.lead }}</p>
