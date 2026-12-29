@@ -5,7 +5,6 @@ subtitle: Meu `~` na internet.
 nickname: gg para os amigos, [gabrivoy](https://github.com/gabrivoy) na internet.
 lead: Sou engenheiro de IA/ML e pesquisador. Moro no Rio de Janeiro, Brasil.
 portraitAlt: Retrato de Gabriel Ribeiro Gomes
-location: Rio de Janeiro, Brasil.
 github: https://github.com/gabrivoy
 instagram: https://www.instagram.com/gabrivoy/
 ---

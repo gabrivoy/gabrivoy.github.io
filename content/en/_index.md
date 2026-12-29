@@ -5,7 +5,6 @@ subtitle: My `~` on the internet.
 nickname: gg to friends, [gabrivoy](https://github.com/gabrivoy) on the internet.
 lead: I'm an AI/ML engineer and researcher based in Rio de Janeiro, Brasil.
 portraitAlt: Portrait of Gabriel Ribeiro Gomes
-location: Rio de Janeiro, Brasil.
 github: https://github.com/gabrivoy
 instagram: https://www.instagram.com/gabrivoy/
 ---

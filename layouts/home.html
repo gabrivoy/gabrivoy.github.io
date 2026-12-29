@@ -10,7 +10,6 @@
       {{ with (resources.Get "portrait.png").Resize "588x webp q90" }}
         <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Params.portraitAlt }}">
       {{ end }}
-      <figcaption>{{ .Params.location }}</figcaption>
     </figure>
   </div>
   <div class="bio">{{ .Content }}</div>
