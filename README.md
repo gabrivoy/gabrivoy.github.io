@@ -14,7 +14,7 @@ Open [localhost:1313](http://localhost:1313/). Omit `-D` to hide drafts. For a c
 hugo --minify --cleanDestinationDir --panicOnWarning --printI18nWarnings --printPathWarnings
 ```
 
-Hugo writes to `public/`. Git ignores this output, `_resources/`, build caches, the Hugo lock and generated CV PDFs.
+Hugo writes to `public/`. Git ignores this output, `_resources/`, build caches, the Hugo lock and the local `cv/` directory.
 
 ## Write and publish
 
@@ -54,16 +54,11 @@ Each writing section has its own feed at `index.xml`, including under `/pt/`. En
 
 Edit `content/en/_index.md` and `content/pt/_index.md` for the homepages. The nickname field accepts Markdown links. The GitHub and Instagram fields supply the footer links. Keep the introduction and portrait together. End the biography with personal interests and jiu-jitsu. Always spell Brasil with an S.
 
-Edit `content/en/cv.md` and `content/pt/cv.md`. Both are public adaptations of the general LaTeX CV. Keep private contact details and client financial figures out of these files. Add verified publications under a Markdown heading when available.
+The browser pages use `content/en/cv.md` and `content/pt/cv.md`. Keep these concise. Add verified publications under a Markdown heading when available.
 
-To refresh both downloads locally, run the following commands at the project root with Chrome installed.
+The full downloads are `static/cv/gg-en.pdf` and `static/cv/gg-pt.pdf`. Replace the corresponding PDF when the full CV changes. Check the document and its contact details before committing. Hugo shows a link only when its file exists at build time.
 
-```sh
-sh scripts/cv.sh
-hugo server
-```
-
-The script prints each localized CV to A4 using a temporary Chrome profile. Set `CHROME` to override the browser executable. Inspect `static/cv/gg-en.pdf` and `static/cv/gg-pt.pdf` for page breaks and working links. Hugo shows a download only when its file exists at build time. A fresh checkout works without Chrome or PDFs. The Pages workflow generates both files before building the production site.
+Keep LaTeX sources and local build tools in the ignored `cv/` directory at the project root. Back them up separately. GitHub Pages uses the committed PDFs directly.
 
 ## Design and files
 

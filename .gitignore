@@ -4,5 +4,5 @@
 /.cache/
 /.hugo_build.lock
 /hugo_stats.json
-/static/cv/*.pdf
+/cv/
 .DS_Store
