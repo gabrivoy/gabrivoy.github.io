@@ -4,7 +4,7 @@ description: Gabriel Ribeiro Gomes · Engenheiro sênior de machine learning no 
 layout: cv
 ---
 
-Sou engenheiro sênior de machine learning no Rio de Janeiro, Brasil. Há mais de sete anos desenvolvo sistemas de manutenção preditiva, modelagem de séries temporais e detecção de anomalias para uso em produção. Meu trabalho mais recente se concentra em busca conversacional, recomendação e recuperação de informação.
+Sou engenheiro sênior de machine learning com mais de sete anos de experiência e moro no Rio de Janeiro, Brasil. Hoje desenvolvo produtos de IA generativa para a educação. Trabalho com busca conversacional em acervos de materiais didáticos e com agentes de IA que ajudam educadores a montar trilhas de aprendizagem.
 
 [github.com/gabrivoy](https://github.com/gabrivoy) · Quer meu CV em PDF? [Me mande um e-mail](mailto:ribeiroggabriel@gmail.com).
 
