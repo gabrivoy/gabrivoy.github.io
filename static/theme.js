@@ -1,6 +1,6 @@
 const root = document.documentElement
 try {
-  root.dataset.theme = localStorage.getItem("gg-theme") || "light"
+  if (localStorage.getItem("gg-theme") === "light") root.dataset.theme = "light"
 } catch {}
 
 document.addEventListener("DOMContentLoaded", () => {

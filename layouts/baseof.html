@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="{{ .Language.Locale }}">
+<html lang="{{ .Language.Locale }}" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>~gg</title>
   <meta property="og:title" content="{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}">
   <meta name="description" content="{{ or .Description .Title }}">
-  <meta name="theme-color" content="#f5f2e9">
+  <meta name="theme-color" content="#20241f">
   <link rel="canonical" href="{{ .Permalink }}">
   {{ range .AllTranslations }}
     <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
