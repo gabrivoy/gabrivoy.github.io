@@ -3,7 +3,7 @@
     <div>
       <p class="subtitle">{{ .Params.subtitle }}</p>
       <h1>{{ .Title }}</h1>
-      <p class="alias">{{ .Params.nickname }}</p>
+      <p class="alias">{{ .RenderString .Params.nickname }}</p>
       <p class="lead">{{ .Params.lead }}</p>
       <a class="github" href="{{ .Params.github }}">GitHub ↗</a>
     </div>

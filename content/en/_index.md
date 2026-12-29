@@ -2,11 +2,12 @@
 title: Gabriel Ribeiro Gomes
 description: Gabriel Ribeiro Gomes — machine learning engineer, researcher, and curious human based in Rio de Janeiro. My home on the internet.
 subtitle: My home on the internet.
-nickname: GG to friends, gabrivoy on the internet.
+nickname: GG to friends, [gabrivoy](https://github.com/gabrivoy) on the internet.
 lead: I'm a machine learning engineer and researcher, based in Rio de Janeiro, Brasil.
 portraitAlt: Portrait of Gabriel Ribeiro Gomes
 location: Rio de Janeiro, Brasil.
 github: https://github.com/gabrivoy
+instagram: https://www.instagram.com/gabrivoy/
 ---
 
 I'm currently building [Advisor](https://hbsp.harvard.edu/advisor), a generative AI product developed by the [Digital Transformation team at Harvard Business School](https://www.hbs.edu/digital-transformation/) in collaboration with Harvard Business Impact. I work with the team through [Factored](https://www.factored.ai/latam). We're helping shape the future of teaching and course design by enabling educators to discover relevant materials across a catalog of [over 70,000 educational resources](https://www.hbs.edu/digital-transformation/news/advisor-launch), make better-informed teaching decisions, and generate personalized teaching plans.

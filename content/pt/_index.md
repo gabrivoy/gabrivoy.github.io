@@ -2,11 +2,12 @@
 title: Gabriel Ribeiro Gomes
 description: Gabriel Ribeiro Gomes — engenheiro de machine learning, pesquisador e curioso, do Rio de Janeiro. Minha casa na internet.
 subtitle: Minha casa na internet.
-nickname: GG para os amigos, gabrivoy na internet.
+nickname: GG para os amigos, [gabrivoy](https://github.com/gabrivoy) na internet.
 lead: Sou engenheiro de machine learning e pesquisador, do Rio de Janeiro, Brasil.
 portraitAlt: Retrato de Gabriel Ribeiro Gomes
 location: Rio de Janeiro, Brasil.
 github: https://github.com/gabrivoy
+instagram: https://www.instagram.com/gabrivoy/
 ---
 
 Atualmente, estou construindo o [Advisor](https://hbsp.harvard.edu/advisor), um produto de IA generativa desenvolvido pela [equipe de Transformação Digital da Harvard Business School](https://www.hbs.edu/digital-transformation/) em colaboração com a Harvard Business Impact. Trabalho com a equipe por meio da [Factored](https://www.factored.ai/latam). Estamos ajudando a moldar o futuro do ensino e do planejamento de cursos, permitindo que educadores encontrem materiais relevantes em um catálogo com [mais de 70 mil recursos educacionais](https://www.hbs.edu/digital-transformation/news/advisor-launch), tomem decisões pedagógicas mais bem fundamentadas e gerem planos de ensino personalizados.
