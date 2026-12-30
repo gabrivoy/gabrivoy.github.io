@@ -25,3 +25,9 @@ term = ['HTML']
 
 [markup.goldmark.extensions.typographer]
 disable = true
+
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['$$', '$$']]
+inline = [['\(', '\)']]

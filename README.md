@@ -49,6 +49,15 @@ Open [English](http://localhost:1313/) or [Português](http://localhost:1313/pt/
 
 ## Write a post
 
+Start one branch per article from `main`. Use `technical-YYYYMMDD-slug` or `personal-YYYYMMDD-slug` with the date you start writing in São Paulo. Use the same lowercase, hyphenated slug for the page bundle. The publication date can change without changing the URL.
+
+```sh
+git switch main
+git switch -c technical-20261229-my-slug
+```
+
+Keep `index.md`, optional `figures/` and any downloadable example together in `content/en/technical/my-slug/` or the equivalent section and language. Anything in the bundle can become public. Store private notes in the ignored `_notes/` folder. Even drafts are visible in a public Git branch.
+
 1. **Create a draft.** Choose one command and replace `my-slug` with a short, stable URL name. The first command creates a page at `/technical/my-slug/`.
 
    ```sh

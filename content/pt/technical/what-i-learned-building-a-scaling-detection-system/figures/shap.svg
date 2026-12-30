@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="724" viewBox="0 0 640 724">
+<style>
+svg { color:#30392d; --ink:#486348; --rust:#a54c2a; --grid:#c5cbbd; --paper:#eee9dc }
+@media (prefers-color-scheme:dark) {
+  svg { color:#e0e6d8; --ink:#bbd8a8; --rust:#ffad80; --grid:#485345; --paper:#2a3028 }
+}
+text { fill:currentColor; font:13px system-ui,sans-serif }
+@media (max-width:580px) { text { font-size:19px } }
+.rule { stroke:var(--grid); fill:none }
+.series { fill:none; stroke:var(--ink); stroke-linejoin:round }
+.note { fill:var(--rust) }
+</style>
+<rect width="640" height="724" fill="var(--paper)" rx="6"/>
+<text x="26" y="35" text-anchor="start">Participação de cada variável · |SHAP| médio</text>
+<path class="rule" d="M26 55H614"/>
+<text x="205" y="95" text-anchor="start">Sem filtro</text>
+<text x="425" y="95" text-anchor="start">Com filtro</text>
+<text x="26" y="140" text-anchor="start">feature_a</text>
+<rect x="205" y="124" width="120.0" height="18" fill="var(--grid)" rx="2"/>
+<rect x="205" y="124" width="37.1" height="18" fill="var(--rust)" rx="2"/>
+<text x="333" y="140" text-anchor="start">31,0%</text>
+<rect x="425" y="124" width="120.0" height="18" fill="var(--grid)" rx="2"/>
+<rect x="425" y="124" width="30.6" height="18" fill="var(--ink)" rx="2"/>
+<text x="553" y="140" text-anchor="start">25,5%</text>
+<text x="26" y="181" text-anchor="start">process_a</text>
+<rect x="205" y="165" width="120.0" height="18" fill="var(--grid)" rx="2"/>
+<rect x="205" y="165" width="2.7" height="18" fill="var(--rust)" rx="2"/>
+<text x="333" y="181" text-anchor="start">2,2%</text>
+<rect x="425" y="165" width="120.0" height="18" fill="var(--grid)" rx="2"/>
+<rect x="425" y="165" width="3.4" height="18" fill="var(--ink)" rx="2"/>
+<text x="553" y="181" text-anchor="start">2,8%</text>
+<text x="26" y="222" text-anchor="start">process_b</text>
+<rect x="205" y="206" width="120.0" height="18" fill="var(--grid)" rx="2"/>
+<rect x="205" y="206" width="7.3" height="18" fill="var(--rust)" rx="2"/>
+<text x="333" y="222" text-anchor="start">6,1%</text>
+<rect x="425" y="206" width="120.0" height="18" fill="var(--grid)" rx="2"/>
+<rect x="425" y="206" width="8.9" height="18" fill="var(--ink)" rx="2"/>
+<text x="553" y="222" text-anchor="start">7,4%</text>
+<text x="26" y="263" text-anchor="start">process_c</text>
+<rect x="205" y="247" width="120.0" height="18" fill="var(--grid)" rx="2"/>
+<rect x="205" y="247" width="5.9" height="18" fill="var(--rust)" rx="2"/>
+<text x="333" y="263" text-anchor="start">4,9%</text>
+<rect x="425" y="247" width="120.0" height="18" fill="var(--grid)" rx="2"/>
+<rect x="425" y="247" width="5.5" height="18" fill="var(--ink)" rx="2"/>
+<text x="553" y="263" text-anchor="start">4,6%</text>
+<text x="26" y="304" text-anchor="start">process_d</text>
+<rect x="205" y="288" width="120.0" height="18" fill="var(--grid)" rx="2"/>
+<rect x="205" y="288" width="8.7" height="18" fill="var(--rust)" rx="2"/>
+<text x="333" y="304" text-anchor="start">7,3%</text>
+<rect x="425" y="288" width="120.0" height="18" fill="var(--grid)" rx="2"/>
+<rect x="425" y="288" width="8.6" height="18" fill="var(--ink)" rx="2"/>
+<text x="553" y="304" text-anchor="start">7,2%</text>
+<text x="26" y="345" text-anchor="start">chemical_a</text>
+<rect x="205" y="329" width="120.0" height="18" fill="var(--grid)" rx="2"/>
+<rect x="205" y="329" width="46.6" height="18" fill="var(--rust)" rx="2"/>
+<text x="333" y="345" text-anchor="start">38,9%</text>
+<rect x="425" y="329" width="120.0" height="18" fill="var(--grid)" rx="2"/>
+<rect x="425" y="329" width="52.1" height="18" fill="var(--ink)" rx="2"/>
+<text x="553" y="345" text-anchor="start">43,4%</text>
+<text x="26" y="386" text-anchor="start">chemical_b</text>
+<rect x="205" y="370" width="120.0" height="18" fill="var(--grid)" rx="2"/>
+<rect x="205" y="370" width="3.3" height="18" fill="var(--rust)" rx="2"/>
+<text x="333" y="386" text-anchor="start">2,8%</text>
+<rect x="425" y="370" width="120.0" height="18" fill="var(--grid)" rx="2"/>
+<rect x="425" y="370" width="5.1" height="18" fill="var(--ink)" rx="2"/>
+<text x="553" y="386" text-anchor="start">4,3%</text>
+<text x="26" y="427" text-anchor="start">feature_b</text>
+<rect x="205" y="411" width="120.0" height="18" fill="var(--grid)" rx="2"/>
+<rect x="205" y="411" width="8.3" height="18" fill="var(--rust)" rx="2"/>
+<text x="333" y="427" text-anchor="start">7,0%</text>
+<rect x="425" y="411" width="120.0" height="18" fill="var(--grid)" rx="2"/>
+<rect x="425" y="411" width="5.8" height="18" fill="var(--ink)" rx="2"/>
+<text x="553" y="427" text-anchor="start">4,9%</text>
+<path class="rule" d="M26 457H614M370 526V671"/>
+<text x="26" y="491" text-anchor="start">chemical_a · SHAP médio com sinal (log-odds)</text>
+<text x="370" y="521" text-anchor="middle">0</text>
+<text x="26" y="549" text-anchor="start">Q1 ·</text>
+<rect x="370" y="534" width="160.0" height="18" fill="var(--rust)" rx="2"/>
+<text x="538.0" y="549" text-anchor="start">+1,25</text>
+<text x="26" y="585" text-anchor="start">Q2</text>
+<rect x="295.537841796875" y="570" width="74.5" height="18" fill="var(--ink)" rx="2"/>
+<text x="287.537841796875" y="585" text-anchor="end">-0,58</text>
+<text x="26" y="621" text-anchor="start">Q3</text>
+<rect x="264.8150329589844" y="606" width="105.2" height="18" fill="var(--ink)" rx="2"/>
+<text x="256.8150329589844" y="621" text-anchor="end">-0,82</text>
+<text x="26" y="657" text-anchor="start">Q4 ·</text>
+<rect x="260.011474609375" y="642" width="110.0" height="18" fill="var(--ink)" rx="2"/>
+<text x="252.011474609375" y="657" text-anchor="end">-0,86</text>
+<text x="70" y="549" text-anchor="start">Menor dose</text>
+<text x="70" y="657" text-anchor="start">Maior dose</text>
+<text x="320" y="701" text-anchor="middle">Com filtro · 100 dias por grupo</text>
+</svg>

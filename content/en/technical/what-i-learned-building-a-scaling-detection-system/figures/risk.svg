@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="364" viewBox="0 0 640 364">
+<style>
+svg { color:#30392d; --ink:#486348; --rust:#a54c2a; --grid:#c5cbbd; --paper:#eee9dc }
+@media (prefers-color-scheme:dark) {
+  svg { color:#e0e6d8; --ink:#bbd8a8; --rust:#ffad80; --grid:#485345; --paper:#2a3028 }
+}
+text { fill:currentColor; font:13px system-ui,sans-serif }
+@media (max-width:580px) { text { font-size:19px } }
+.rule { stroke:var(--grid); fill:none }
+.series { fill:none; stroke:var(--ink); stroke-linejoin:round }
+.note { fill:var(--rust) }
+</style>
+<rect width="640" height="364" fill="var(--paper)" rx="6"/>
+<text x="24" y="32" text-anchor="start">Alarm risk</text>
+<text x="614" y="32" text-anchor="end">predict_proba</text>
+<rect x="211.25" y="69" width="227.5" height="219" fill="var(--ink)" opacity=".16"/>
+<text x="325.0" y="61" text-anchor="middle">Full alarm</text>
+<path class="series" d="M211.25 78v-9h227.5v9"/>
+<path stroke="var(--rust)" stroke-dasharray="6 4" d="M65 183.0h520"/>
+<path class="rule" d="M65 78h520M65 288h520"/>
+<text x="50" y="84" text-anchor="end">1</text>
+<text x="50" y="189.0" text-anchor="end">0.5</text>
+<text x="50" y="294" text-anchor="end">0</text>
+<polyline class="series" points="65.0,279.1 97.5,279.9 130.0,279.7 162.5,189.4 195.0,267.6 227.5,160.0 260.0,159.5 292.5,139.1 325.0,163.8 357.5,145.3 390.0,158.3 422.5,159.9 455.0,240.8 487.5,229.3 520.0,237.5 552.5,265.0 585.0,274.7" stroke-width="2.5"/>
+<circle cx="65.0" cy="279.09" r="4" fill="var(--ink)"/>
+<text x="65.0" y="317" text-anchor="middle">1662</text>
+<circle cx="97.5" cy="279.91" r="4" fill="var(--ink)"/>
+<circle cx="130.0" cy="279.73" r="4" fill="var(--ink)"/>
+<circle cx="162.5" cy="189.44" r="4" fill="var(--ink)"/>
+<circle cx="195.0" cy="267.62" r="4" fill="var(--ink)"/>
+<circle cx="227.5" cy="160.05" r="4" fill="var(--rust)"/>
+<text x="227.5" y="317" text-anchor="middle">1667</text>
+<circle cx="260.0" cy="159.55" r="4" fill="var(--rust)"/>
+<circle cx="292.5" cy="139.12" r="4" fill="var(--rust)"/>
+<circle cx="325.0" cy="163.81" r="4" fill="var(--rust)"/>
+<circle cx="357.5" cy="145.26" r="4" fill="var(--rust)"/>
+<circle cx="390.0" cy="158.30" r="4" fill="var(--rust)"/>
+<circle cx="422.5" cy="159.88" r="4" fill="var(--rust)"/>
+<text x="422.5" y="317" text-anchor="middle">1673</text>
+<circle cx="455.0" cy="240.85" r="4" fill="var(--ink)"/>
+<circle cx="487.5" cy="229.29" r="4" fill="var(--ink)"/>
+<circle cx="520.0" cy="237.53" r="4" fill="var(--ink)"/>
+<circle cx="552.5" cy="264.97" r="4" fill="var(--ink)"/>
+<circle cx="585.0" cy="274.72" r="4" fill="var(--ink)"/>
+<text x="585.0" y="317" text-anchor="middle">1678</text>
+<path stroke="currentColor" fill="none" d="M222.5 155.04525649547577L189.5 122h-18"/>
+<text x="179.5" y="111" text-anchor="end">Event detected</text>
+<text x="320" y="345" text-anchor="middle">Forecast day</text>
+</svg>
