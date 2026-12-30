@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="364" viewBox="0 0 640 364">
+<style>
+svg { color:#30392d; --ink:#486348; --rust:#a54c2a; --grid:#c5cbbd; --paper:#eee9dc }
+@media (prefers-color-scheme:dark) {
+  svg { color:#e0e6d8; --ink:#bbd8a8; --rust:#ffad80; --grid:#485345; --paper:#2a3028 }
+}
+text { fill:currentColor; font:13px system-ui,sans-serif }
+@media (max-width:580px) { text { font-size:19px } }
+.rule { stroke:var(--grid); fill:none }
+.series { fill:none; stroke:var(--ink); stroke-linejoin:round }
+.note { fill:var(--rust) }
+</style>
+<rect width="640" height="364" fill="var(--paper)" rx="6"/>
+<text x="24" y="32" text-anchor="start">Risco de alarme</text>
+<text x="614" y="32" text-anchor="end">predict_proba</text>
+<rect x="245.0" y="69" width="160.0" height="219" fill="var(--ink)" opacity=".16"/>
+<text x="325.0" y="61" text-anchor="middle">Alarme completo</text>
+<path class="series" d="M245.0 78v-9h160.0v9"/>
+<path stroke="var(--rust)" stroke-dasharray="6 4" d="M65 183.0h520"/>
+<path class="rule" d="M65 78h520M65 288h520"/>
+<text x="50" y="84" text-anchor="end">1</text>
+<text x="50" y="189.0" text-anchor="end">0,5</text>
+<text x="50" y="294" text-anchor="end">0</text>
+<polyline class="series" points="65.0,283.6 105.0,287.3 145.0,287.2 185.0,271.9 225.0,284.2 265.0,161.5 305.0,117.4 345.0,126.3 385.0,134.2 425.0,286.4 465.0,287.4 505.0,287.4 545.0,287.4 585.0,270.1" stroke-width="2.5"/>
+<circle cx="65.0" cy="283.58" r="4" fill="var(--ink)"/>
+<text x="65.0" y="317" text-anchor="middle">1944</text>
+<circle cx="105.0" cy="287.29" r="4" fill="var(--ink)"/>
+<circle cx="145.0" cy="287.20" r="4" fill="var(--ink)"/>
+<circle cx="185.0" cy="271.92" r="4" fill="var(--ink)"/>
+<circle cx="225.0" cy="284.22" r="4" fill="var(--ink)"/>
+<circle cx="265.0" cy="161.46" r="4" fill="var(--rust)"/>
+<text x="265.0" y="317" text-anchor="middle">1949</text>
+<circle cx="305.0" cy="117.42" r="4" fill="var(--rust)"/>
+<circle cx="345.0" cy="126.29" r="4" fill="var(--rust)"/>
+<circle cx="385.0" cy="134.17" r="4" fill="var(--rust)"/>
+<text x="385.0" y="317" text-anchor="middle">1952</text>
+<circle cx="425.0" cy="286.42" r="4" fill="var(--ink)"/>
+<circle cx="465.0" cy="287.40" r="4" fill="var(--ink)"/>
+<circle cx="505.0" cy="287.40" r="4" fill="var(--ink)"/>
+<circle cx="545.0" cy="287.36" r="4" fill="var(--ink)"/>
+<circle cx="585.0" cy="270.13" r="4" fill="var(--ink)"/>
+<text x="585.0" y="317" text-anchor="middle">1957</text>
+<path stroke="currentColor" fill="none" d="M260.0 156.462353348732L227.0 122h-18"/>
+<text x="217.0" y="111" text-anchor="end">Evento detectado</text>
+<text x="320" y="345" text-anchor="middle">Dia da previsão</text>
+</svg>

@@ -1,0 +1,37 @@
+:root, [data-theme="light"] {
+  --bg: #f5f2e9;
+  --paper: #eee9dc;
+  --text: #30392d;
+  --secondary: #626b5c;
+  --accent: #486348;
+  --rule: #d6d8ca;
+  --photo: #e8e6d9;
+  --ink: #486348;
+  --rust: #a54c2a;
+  --grid: #c5cbbd;
+  --wall: #a8b0a0;
+  --water: #c4d8bd;
+  --grain: #78442d;
+  --scale: #ce865c;
+  --favicon-bg: #f1eddf;
+  --favicon-text: #30392d;
+}
+
+[data-theme="dark"] {
+  --bg: #20241f;
+  --paper: #2a3028;
+  --text: #e0e6d8;
+  --secondary: #b7c0b0;
+  --accent: #bbd8a8;
+  --rule: #3d493b;
+  --photo: #2b3328;
+  --ink: #bbd8a8;
+  --rust: #ffad80;
+  --grid: #485345;
+  --wall: #687364;
+  --water: #435b43;
+  --grain: #58351e;
+  --scale: #c0865c;
+  --favicon-bg: #f1eddf;
+  --favicon-text: #30392d;
+}

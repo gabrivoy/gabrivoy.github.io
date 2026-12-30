@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>~gg · Guia de identidade visual</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/gg-cores.css">
+<style>
+@font-face{font-family:"Space Grotesk";font-weight:700;src:url("assets/space-grotesk-700.woff") format("woff");font-display:swap}
+@font-face{font-family:"DM Sans";font-weight:400;src:url("assets/dm-sans-400.woff") format("woff");font-display:swap}
+@font-face{font-family:"DM Sans";font-weight:700;src:url("assets/dm-sans-700.woff") format("woff");font-display:swap}
+*{box-sizing:border-box}
+[data-theme=dark]{color-scheme:dark}
+[data-theme=light]{color-scheme:light}
+body{max-width:984px;margin:auto;padding:0 32px;background:var(--bg);color:var(--text);font:17px/1.68 "DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.label,.display{font-family:"Space Grotesk",sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.035em}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1{font-size:clamp(2.45rem,6.2vw,4.2rem);line-height:1.04;margin:15px 0 20px}
+h2{font-size:clamp(1.85rem,4vw,2.6rem);margin:0 0 22px}
+h2 small{display:inline-block;vertical-align:middle;margin:0 18px 0 0;font-size:14px;letter-spacing:.04em;color:var(--accent)}
+h3{font-size:22px;margin:32px 0 12px}
+p{max-width:760px;text-wrap:pretty;overflow-wrap:anywhere}
+p+p{margin-top:15px}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button{color:inherit;font:inherit;background:transparent;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.label,figcaption,footer,.hint,.meta{color:var(--secondary);font-size:14px}
+.label{font-size:13px;letter-spacing:.045em}
+code,.hex{font: .88em/1.45 ui-monospace,"SFMono-Regular",Consolas,monospace}
+header,footer,.row,.nav,nav,.tools,.sizes{display:flex;align-items:center;gap:20px}
+header,footer,.row{justify-content:space-between}
+header{padding:34px 0 21px;border-bottom:1px solid var(--rule)}
+nav{flex-wrap:wrap}
+nav a{font-size:14px;color:var(--secondary);font-weight:700;text-decoration:none}
+nav a:hover{text-decoration:underline}
+#mode{width:36px;height:36px;border:1px solid var(--rule);border-radius:50%;display:grid;place-items:center}
+#mode:hover,.swatch:hover{background:var(--paper)}
+#mode svg{width:18px}
+[data-theme=dark] .moon,[data-theme=light] .sun,[data-theme=light] .on-dark,[data-theme=dark] .on-light{display:none}
+img{height:auto;max-width:100%;display:block}
+.intro{padding:63px 0 44px}
+.intro p{font-size:20px;line-height:1.5;max-width:680px}
+section{padding:52px 0 60px;border-top:1px solid var(--rule)}
+#marca{padding-top:0;border:0}
+#marca h2{font-size:25px;margin-top:38px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.plate{display:grid;grid-template-columns:1fr 1fr;border-radius:6px;overflow:hidden;border:1px solid var(--rule)}
+.logo{padding:22px 24px;background:var(--bg);color:var(--text)}
+.logo img{width:54%;margin:28px auto 42px}
+.logo .row{font-size:14px;line-height:1.5;gap:7px}
+.logo span{font-weight:700}
+.logo a{font-size:13px}
+.compact{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding-top:30px}
+.sizes{justify-content:space-around;padding:25px 16px 18px;gap:10px;background:var(--paper);border-radius:5px;align-items:end}
+.sizes figure{display:grid;justify-items:center;gap:12px}
+.tools{gap:8px 24px;flex-wrap:wrap;margin-top:20px;font-size:15px}
+details{margin-top:26px;border-block:1px solid var(--rule);padding:14px 0}
+summary{font-weight:700;cursor:pointer}
+details p,details img{margin-top:15px}
+details img{border:1px solid var(--rule);width:480px}
+.row h3,.row h2{margin:0}
+.row+p{margin-top:20px}
+.title-row{flex-wrap:wrap;gap:12px}
+.title-row a{font-size:14px;font-weight:700}
+.band{display:flex;height:48px;border-radius:4px;overflow:hidden;margin:26px 0 12px;border:1px solid var(--rule)}
+.band i{flex:1}
+.band i:first-child{flex:3}
+.band i:nth-child(2){flex:2}
+.colors{display:grid;grid-template-columns:minmax(0,1.5fr) 1fr 1fr;align-items:center;column-gap:12px}
+.colors>*{border-bottom:1px solid var(--rule);align-self:stretch;padding:11px 0;display:flex;align-items:center;gap:14px}
+.colors>strong{font:700 14px "DM Sans",sans-serif;color:var(--secondary)}
+.colors .role{justify-content:space-between;padding-right:18px;line-height:1.4;font-size:15px}
+.role code{color:var(--secondary)}
+.swatch{justify-content:flex-start;font-size:16px}
+.swatch i{width:42px;height:31px;border-radius:3px;border:1px solid #8884;flex:none}
+.swatch:hover .hex{text-decoration:underline;text-underline-offset:3px}
+.swatch svg{margin-left:auto;margin-right:10px;opacity:.55;width:14px}
+.hint{margin-top:12px}
+.type{margin:28px 0 20px;border-block:1px solid var(--rule)}
+.type>div{display:grid;grid-template-columns:190px 1fr;gap:25px;align-items:center;padding:24px 0}
+.type>div+div{border-top:1px solid var(--rule)}
+dt{font-weight:700}
+dt small{display:block;font-size:14px;font-weight:400;color:var(--secondary)}
+.type .display{font-size:clamp(2.25rem,5vw,3rem);line-height:1.04}
+.type .prose{font-size:18px;line-height:1.68}
+.numbers{font-size:20px;letter-spacing:.04em}
+figcaption{line-height:1.5;margin-top:8px}
+.photos{align-items:start;gap:12px;margin-top:27px}
+.photos img{width:100%;border:1px solid var(--rule);border-radius:5px}
+.photos figcaption{font-weight:700}
+ul{padding-left:1.12em;margin:15px 0 0}
+li+li{margin-top:11px}
+li::marker{color:var(--accent)}
+.example{margin:32px 0 18px}
+.example img{width:100%}
+.ruler{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:32px;height:24px;border-inline:1px solid var(--accent);font-size:14px;color:var(--accent)}
+.ruler:before,.ruler:after{content:"";flex:1;height:1px;background:var(--accent)}
+.measurements{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:22px 0}
+.measurements dd{font-size:15px;color:var(--secondary)}
+.measurements dt{font-family:"Space Grotesk",sans-serif;font-size:25px;letter-spacing:-.03em}
+table{width:100%;font-size:16px;margin-top:22px;border-collapse:collapse;table-layout:fixed;text-align:left}
+td,th{padding:15px 16px 15px 0;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5}
+th:first-child{width:17%}
+th:last-child,td:last-child{padding-right:0}
+thead th{font-family:"Space Grotesk",sans-serif}
+thead th:nth-child(2){color:var(--accent)}
+thead th:nth-child(3){color:var(--rust)}
+footer{padding:22px 0 40px;border-top:1px solid var(--rule);flex-wrap:wrap}
+#notice:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);border-radius:5px;color:var(--bg);background:var(--text);padding:8px 18px;font-size:15px;white-space:nowrap}
+@media(max-width:750px){
+body{padding:0 18px;font-size:16px}
+header{flex-wrap:wrap;gap:12px;padding:22px 0 16px}
+.nav{display:contents}
+nav{order:2;width:100%;gap:6px 15px}
+nav a{font-size:13px}
+.intro{padding:40px 0 32px}
+.intro p{font-size:18px}
+section{padding:36px 0}
+.logo{padding:15px}
+.logo img{width:78%;margin:24px auto 32px}
+.logo .row{flex-direction:column}
+.compact,.type>div{grid-template-columns:1fr;gap:14px}
+dt small{display:inline;margin-left:12px}
+.colors .role{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding-right:2px}
+.colors>*{gap:7px}
+.swatch svg{display:none}
+.swatch i{width:25px}
+.measurements{grid-template-columns:1fr 1fr}
+.pair{grid-template-columns:1fr;gap:14px}
+.pair h3{margin-top:15px}
+table{font-size:15px}
+th:first-child{width:21%}
+}
+@media(max-width:530px){
+.colors{grid-template-columns:1.25fr 1fr 1fr;column-gap:8px}
+.colors .role,.colors>strong{font-size:13px;overflow-wrap:anywhere}
+.swatch{display:grid;gap:3px;align-content:center;font-size:15px;justify-content:stretch}
+.swatch i{width:100%;height:25px}
+.measurements dt{font-size:21px}
+.measurements dd{font-size:14px}
+thead th:first-child{display:none}
+thead tr,tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+tbody th:first-child{grid-column:1/-1;width:100%;border:0;color:var(--secondary);padding:16px 0 0;font-size:14px}
+td{padding:6px 0 14px}
+.label{font-size:12px}
+}
+@media print{
+@page{margin:15mm}
+body{padding:0;font-size:11pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+header,footer,.tools,.swatch svg,#notice,.title-row a,.hint{display:none}
+section{break-before:page;padding:0;border:0}
+#marca{break-before:auto}
+.intro{padding:0 0 24px}
+h1{font-size:34pt}
+h2{font-size:23pt}
+h3,summary{break-after:avoid}
+figure,tr,.plate,.type>div,.pair,.colors,.measurements{break-inside:avoid}
+.example img{max-height:260px;object-fit:contain}
+.colors>*{padding:5px 0}
+}
+</style>
+</head>
+<body id="topo">
+<header>
+<a href="#topo" aria-label="~gg, início do guia"><img class="on-dark" src="assets/gg-fundo-escuro.svg" width="82" alt="~gg"><img class="on-light" src="assets/gg-fundo-claro.svg" width="82" alt="~gg"></a>
+<div class="nav">
+<nav aria-label="Índice"><a href="#marca">Marca</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#graficos">Gráficos</a><a href="#layout">Layout</a><a href="#uso">Uso</a></nav>
+<button type="button" id="mode" aria-label="Usar tema claro" title="Usar tema claro">
+<svg class="sun" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+<svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2A10 10 0 1 0 22 15C12 17 7 12 9 2Z"/></svg>
+</button>
+</div>
+</header>
+<main>
+<div class="intro">
+<div class="label">Gabriel Ribeiro Gomes · ~gg</div>
+<h1>Guia de identidade visual</h1>
+<p>No terminal, o til me leva ao meu diretório pessoal. Na internet, o ~gg é a minha casa. Este guia reúne as escolhas visuais do site e dos artigos.</p>
+</div>
+<section id="marca" aria-labelledby="titulo-marca">
+<div class="plate">
+<div class="logo" data-theme="dark"><img src="assets/gg-fundo-escuro.svg" alt="Logotipo ~gg em creme sobre verde-oliva escuro"><div class="row"><span>Fundo escuro</span><a href="assets/gg-fundo-escuro.svg" target="_blank" rel="noopener noreferrer">Abrir SVG ↗</a></div></div>
+<div class="logo" data-theme="light"><img src="assets/gg-fundo-claro.svg" alt="Logotipo ~gg em verde-oliva sobre bege"><div class="row"><span>Fundo claro</span><a href="assets/gg-fundo-claro.svg" target="_blank" rel="noopener noreferrer">Abrir SVG ↗</a></div></div>
+</div>
+<h2 id="titulo-marca"><small>01</small>O logotipo e a versão compacta</h2>
+<p>A assinatura principal é <strong>~gg</strong>, em minúsculas e sem espaço. É a opção 05, “Moderno + Unix”, do estudo original. O desenho parte da <strong>Space Grotesk Bold (700)</strong>. As três formas foram convertidas em curvas vetoriais. Assim, o SVG preserva o desenho e o espaçamento mesmo sem a fonte instalada.</p>
+<div class="compact">
+<div><p>Quando o espaço é pequeno e quadrado, como na aba do navegador, uso só o monograma <strong>gg</strong>. O ícone da aba se chama <em>favicon</em>. O título da aba continua sendo <strong>~gg</strong>.</p>
+<div class="tools"><a href="assets/favicon.svg" target="_blank" rel="noopener noreferrer">Abrir favicon ↗</a><a href="assets/gg.svg" target="_blank" rel="noopener noreferrer">SVG do site ↗</a></div></div>
+<div class="sizes">
+<figure><img src="assets/favicon.svg" width="16" height="16" alt="gg"><figcaption>16 px</figcaption></figure>
+<figure><img src="assets/favicon.svg" width="32" height="32" alt="gg"><figcaption>32 px</figcaption></figure>
+<figure><img src="assets/favicon.svg" width="48" height="48" alt="gg"><figcaption>48 px</figcaption></figure>
+<figure><img src="assets/favicon.svg" width="64" height="64" alt="gg"><figcaption>64 px</figcaption></figure>
+</div>
+</div>
+<details><summary>Qual arquivo usar?</summary>
+<p>Para um documento ou slide, abra o SVG da cor adequada ao fundo e salve uma cópia. Os originais também estão na pasta <code>assets</code>. Os dois arquivos têm fundo transparente. No cabeçalho do site, a máscara de <code>static/images/gg.svg</code> recebe a cor do texto pelo CSS.</p>
+<p>Para a aba, use <code>static/favicon.svg</code>. Ele usa a versão compacta da opção 05, sem o til, para facilitar a leitura em 16 px.</p>
+<p>Para compartilhar um link, a imagem de prévia usa o logotipo inteiro. O site guarda essa imagem em <code>static/images/share.png</code>.</p>
+<img src="assets/share.png" alt="Prévia de compartilhamento com a marca ~gg">
+<div class="tools"><a href="assets/share.png" target="_blank" rel="noopener noreferrer">Abrir prévia · 1200 × 630 px ↗</a></div>
+</details>
+</section>
+<section id="cores">
+<div class="row title-row"><h2><small>02</small>Paleta de cores</h2><a href="assets/gg-cores.css" target="_blank" rel="noopener noreferrer">Abrir cores em CSS ↗</a></div>
+<p>Na primeira visita, o site abre no tema escuro. No claro, o fundo é bege e o texto é verde-oliva. Em cada tema, a cor tem uma função. Os nomes como <code>--accent</code> são <em>tokens de design</em>, valores com nome que posso reutilizar sem decorar o hexadecimal.</p>
+<div class="band" aria-hidden="true"><i style="background:var(--bg)"></i><i style="background:var(--paper)"></i><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--rust)"></i></div>
+<p class="hint">Clique em uma amostra para copiar o código HEX. A faixa acima acompanha o tema do guia.</p>
+<h3>Site</h3>
+<div class="colors" data-palette="site"></div>
+<h3>Gráficos</h3>
+<p>O verde acompanha a série principal. O salmão destaca pontos e limites no escuro. No claro, a mesma função usa terracota para continuar legível sobre o bege.</p>
+<div class="colors" data-palette="chart"></div>
+<h3>Favicon</h3>
+<p>O ícone mantém as mesmas cores nos dois temas. O fundo dele é um bege próprio, um pouco mais quente que o fundo claro do site.</p>
+<div class="colors" data-palette="icon"></div>
+</section>
+<section id="tipografia">
+<h2><small>03</small>Tipografia</h2>
+<p>A Space Grotesk dá forma à assinatura e aos títulos. A DM Sans aparece onde a leitura é mais longa. Os números 400 e 700 indicam o peso regular e o negrito.</p>
+<dl class="type">
+<div><dt>Space Grotesk<small>700 · Título de artigo</small></dt><dd class="display">Como medir a piora ao longo do tempo</dd></div>
+<div><dt>DM Sans<small>400 · Artigo · 18 px</small></dt><dd class="prose">Antes de interpretar um aumento de ΔP, precisávamos saber quanto fluido passava pelo trocador.</dd></div>
+<div><dt>DM Sans<small>700 · Navegação · 14 px</small></dt><dd style="font-size:14px;font-weight:700;color:var(--secondary)">Início　 Técnico　 Pessoal　 CV</dd></div>
+<div><dt>DM Sans<small>400 · Legenda · 14 px</small></dt><dd class="meta" style="line-height:1.5">Cada coluna representa um dia. As duas médias usam a linha de baixo, inclusive os zeros.</dd></div>
+<div><dt>Fonte do sistema<small>400 · Rótulos em SVG</small></dt><dd class="numbers" style="font-family:system-ui,sans-serif">ΔP　 0,5　 1,5　 50 − 40 = 10</dd></div>
+</dl>
+<p>Nos títulos, o espaçamento entre letras é <code>−0.035em</code>. O título de artigo varia de 36 a 48 px, com altura de linha de 1,04. Na página inicial, o nome ganha mais espaço e chega a 62,4 px. As medidas em pixels consideram uma base de 16 px.</p>
+<p>O texto geral usa 17 px e o artigo, 18 px. Nos dois, a altura de linha é 1,68. Entre parágrafos, 20 px. Links no texto levam sublinhado. As equações usam MathML para preservar frações, índices e expoentes.</p>
+<div class="tools"><a download href="assets/space-grotesk-700.woff">Space Grotesk 700 ↓</a><a download href="assets/dm-sans-400.woff">DM Sans 400 ↓</a><a download href="assets/dm-sans-700.woff">DM Sans 700 ↓</a><a href="assets/OFL.txt">Licença das fontes</a></div>
+</section>
+<section id="graficos">
+<h2><small>04</small>Gráficos e diagramas</h2>
+<p>O que quero que a pessoa perceba primeiro? Aqui é a distância entre a queda de pressão medida e a teórica. A linha contínua, o tracejado e a faixa sombreada ajudam a enxergar a diferença até em preto e branco.</p>
+<div class="pair photos">
+<figure><img data-theme="dark" src="assets/delta.svg" alt="No escuro, a série verde-clara se afasta da linha salmão tracejada. A diferença final é de dez unidades."><figcaption>Tema escuro · sálvia e salmão</figcaption></figure>
+<figure><img data-theme="light" src="assets/delta.svg" alt="No claro, a linha verde-oliva se afasta da linha terracota tracejada. A diferença final é de dez unidades."><figcaption>Tema claro · oliva e terracota</figcaption></figure>
+</div>
+<h3>Como marcar um evento</h3>
+<p>Um ponto marca o início. Uma faixa mostra a duração. A linha tracejada indica o limiar. No gráfico abaixo, cada recurso responde a uma pergunta diferente.</p>
+<figure class="example"><img src="assets/risk.svg" alt="A primeira previsão acima de 0,5 ocorre no dia 1949. A faixa de alarme termina no dia 1952."><figcaption>Exemplo do artigo sobre fouling, com dados sintéticos. O alarme previsto dura quatro dias.</figcaption></figure>
+<div class="pair">
+<div><h3>Traços e preenchimentos</h3><ul>
+<li>Use a cor principal em uma linha de 2 a 2,5 unidades do SVG. Para a referência, experimente o tracejado <code>6 4</code>.</li>
+<li>Use a grade própria dos gráficos. As divisórias do site são mais sutis e têm outro papel.</li>
+<li>Para uma janela de tempo, use verde com cerca de 14% a 18% de opacidade. Mantenha os pontos visíveis por cima.</li>
+</ul></div>
+<div><h3>Texto e leitura</h3><ul>
+<li>Identifique medida, unidade e período. Coloque a anotação perto do dado que ela explica.</li>
+<li>Nos SVGs do artigo, os rótulos usam <code>system-ui</code> regular, com 13 unidades numa largura de 640. Até 580 px de largura de exibição, passam a 19.</li>
+<li>Confira o gráfico no celular. Escreva uma legenda com a conclusão e descreva os dados relevantes no texto alternativo.</li>
+</ul></div>
+</div>
+<div class="tools"><a href="assets/delta.svg" target="_blank" rel="noopener noreferrer">Abrir comparação ↗</a><a href="assets/risk.svg" target="_blank" rel="noopener noreferrer">Abrir série temporal ↗</a></div>
+<details><summary>Paleta complementar para diagramas</summary>
+<p>No corte do tubo, contorno, textura e espessura distinguem as partes. O tom de argila identifica o depósito. Estas cores são específicas da ilustração.</p>
+<img src="assets/tubes.svg" alt="Dois cortes de tubo. No segundo, uma camada de depósito reduz a área interna.">
+<div class="colors" data-palette="diagram"></div>
+<div class="tools"><a href="assets/tubes.svg" target="_blank" rel="noopener noreferrer">Abrir diagrama ↗</a></div>
+</details>
+</section>
+<section id="layout">
+<h2><small>05</small>Layout e espaçamento</h2>
+<p>A página tem uma coluna principal centralizada. O cabeçalho, os títulos e os gráficos partem da mesma margem. Na apresentação, a biografia ganha uma linha um pouco mais curta para facilitar a leitura.</p>
+<div class="ruler">Até 920 px</div>
+<dl class="measurements">
+<div><dt>760 px</dt><dd>Largura máxima da biografia</dd></div>
+<div><dt>600 px</dt><dd>Largura máxima da introdução</dd></div>
+<div><dt>196 px</dt><dd>Largura do retrato no desktop</dd></div>
+<div><dt>28 px</dt><dd>Margens laterais mínimas no desktop</dd></div>
+<div><dt>55 px</dt><dd>Do cabeçalho ao conteúdo</dd></div>
+<div><dt>1,6 em</dt><dd>Espaço antes e depois das figuras</dd></div>
+</dl>
+<div class="pair">
+<div><h3>Em telas largas</h3><p>O logotipo ocupa uma caixa de 92 × 40 px. O retrato fica à direita, com 56 px de distância do texto. Preserve o corte da foto e os cantos de 4 px.</p></div>
+<div><h3>No celular</h3><p>Até 700 px, o logo passa a 72 × 32 px e a margem cai para 18 px. Até 480 px, a navegação vai para outra linha. Até 440 px, a margem cai para 16 px e o retrato fica acima do nome, com 145 px de largura.</p></div>
+</div>
+</section>
+<section id="uso">
+<h2><small>06</small>O que fazer e o que evitar</h2>
+<p>Estas são recomendações para revisar uma página, uma figura ou um material novo antes de publicar.</p>
+<table>
+<thead><tr><th scope="col">Elemento</th><th scope="col">Faça</th><th scope="col">Evite</th></tr></thead>
+<tbody>
+<tr><th scope="row">Marca</th><td>Use o SVG original, com as proporções preservadas e espaço livre ao redor.</td><td>Redigitar a marca para criar um logo, deslocar o til, esticar as letras ou aplicar sombra.</td></tr>
+<tr><th scope="row">Ícone</th><td>Use o quadrado bege com <strong>gg</strong>. Confira em 16 px.</td><td>Espremer o logotipo completo na aba ou remover o til do cabeçalho.</td></tr>
+<tr><th scope="row">Cor</th><td>Use o verde para links e a cor quente para guiar o olhar nos gráficos.</td><td>Usar o salmão claro como texto no bege ou colorir todas as séries com a mesma intensidade.</td></tr>
+<tr><th scope="row">Texto</th><td>Reserve a Space Grotesk para títulos e deixe a DM Sans conduzir a leitura.</td><td>Usar negrito em parágrafos inteiros, muitas famílias ou títulos todos em caixa alta.</td></tr>
+<tr><th scope="row">Gráficos</th><td>Combine cor com traço, posição ou rótulo. Explique de onde vêm os dados.</td><td>Depender só da cor, esconder a unidade ou usar grade mais forte que a série.</td></tr>
+<tr><th scope="row">Página</th><td>Separe os assuntos com espaço, títulos e divisórias discretas.</td><td>Colocar um cartão em volta de cada bloco, recortar o retrato de novo ou acrescentar animações por padrão.</td></tr>
+<tr><th scope="row">Revisão</th><td>Teste os dois temas, navegação por teclado e leitura entre 320 e 375 px.</td><td>Aprovar algo que só funciona no desktop ou que perde o foco visível.</td></tr>
+</tbody>
+</table>
+<details><summary>O que significam esses termos?</summary>
+<p>O <strong>manual de identidade visual</strong> registra os elementos que identificam a marca, como o logotipo, as cores e as fontes. Em inglês, é comum ver o nome <em>brand guidelines</em>.</p>
+<p>O <strong>guia de estilo</strong> mostra como aplicar essas escolhas em títulos, links, gráficos e páginas. Um <strong>sistema de design</strong> também reúne componentes reutilizáveis, seus estados e regras de manutenção. Para este site, o guia e os arquivos de referência bastam.</p>
+</details>
+<details><summary>Como manter este guia</summary>
+<p>Este guia fica em <code>docs/identity/</code> no repositório de <strong>gabrivoy.github.io</strong>. A pasta contém tudo o que é necessário para abrir o guia offline. As medidas e cores vieram de <code>static/style.css</code>, de <code>static/favicon.svg</code> e dos SVGs do artigo sobre fouling.</p>
+<p>Se a identidade mudar, revise os dois temas em <code>assets/gg-cores.css</code> e as cópias dos arquivos correspondentes. A tabela lê as cores desse CSS. Os SVGs têm paletas internas próprias. Para levar o guia a outro computador, copie <code>index.html</code> e a pasta <code>assets</code> juntos.</p>
+</details>
+</section>
+</main>
+<footer><span><strong>~gg</strong> · Gabriel Ribeiro Gomes</span><a href="#topo">Voltar ao topo ↑</a></footer>
+<div role="status" id="notice"></div>
+<script>
+const root = document.documentElement
+const mode = document.querySelector('#mode')
+mode.onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+  mode.title = root.dataset.theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'
+  mode.setAttribute('aria-label',mode.title)
+}
+const groups = {
+  site: {bg:'Fundo da página',paper:'Superfície',text:'Texto e logo',secondary:'Texto secundário',accent:'Links e foco',rule:'Divisórias',photo:'Idioma ativo'},
+  chart:{paper:'Fundo da figura',text:'Texto',ink:'Série principal',rust:'Destaque',grid:'Grade'},
+  icon:{'favicon-bg':'Fundo','favicon-text':'Monograma'},
+  diagram:{wall:'Parede',water:'Fluido',scale:'Depósito',grain:'Textura'}
+}
+const notice = document.querySelector('#notice')
+let timer
+async function copy(hex) {
+  try {
+    await navigator.clipboard.writeText(hex)
+  } catch {
+    const field = document.createElement('textarea')
+    const previous = document.activeElement
+    field.value = hex
+    field.style.position = 'fixed'
+    field.style.top = '0'
+    document.body.append(field)
+    field.select()
+    const copied = document.execCommand('copy')
+    field.remove()
+    previous.focus({preventScroll:true})
+    if (!copied) return window.prompt('Copie a cor',hex)
+  }
+  notice.textContent = hex + ' copiado'
+  clearTimeout(timer)
+  timer = setTimeout(() => notice.textContent = '',2000)
+}
+for (const table of document.querySelectorAll('.colors')) {
+  table.innerHTML = '<strong>Aplicação</strong><strong>Escuro</strong><strong>Claro</strong>'
+  for (const [name,label] of Object.entries(groups[table.dataset.palette])) {
+    const role = document.createElement('div')
+    role.className = 'role'
+    role.innerHTML = label + '<code>--' + name + '</code>'
+    table.append(role)
+    for (const specimen of document.querySelectorAll('.plate .logo')) {
+      const hex = getComputedStyle(specimen).getPropertyValue('--'+name).trim().toUpperCase()
+      const theme = specimen.dataset.theme === 'dark' ? 'escuro' : 'claro'
+      const button = document.createElement('button')
+      button.className = 'swatch'
+      button.setAttribute('aria-label','Copiar ' + hex + ' · ' + label + ' · Tema ' + theme)
+      button.title = 'Copiar ' + hex
+      button.innerHTML = '<i style="background:'+hex+'"></i><span class="hex">'+hex+'</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor"><rect x="5" y="5" width="9" height="10" rx="1"/><path d="M3 11H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v1"/></svg>'
+      button.onclick = () => copy(hex)
+      table.append(button)
+    }
+  }
+}
+</script>
+</body>
+</html>

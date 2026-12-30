@@ -10,6 +10,8 @@ Queria um lugar onde uma nota técnica e uma reflexão sobre um livro pudessem f
 
 [Rodar localmente](#rodar-localmente) · [Editar o site](#editar-o-site) · [Escrever um texto](#escrever-um-texto) · [Traduzir](#traduzir) · [Publicar](#publicar)
 
+Abra o [guia de identidade visual](docs/identity/index.html) no navegador a partir da sua cópia local do repositório. Ele reúne os dois temas, os logotipos, a tipografia e as cores dos gráficos. A pasta `docs/identity/` funciona offline e fica fora do site gerado pelo Hugo.
+
 ## Rodar localmente
 
 O [Hugo](https://gohugo.io/) lê o Markdown de `content/`, combina os textos com os templates de `layouts/` e gera um site estático em `public/`. Para gerar o site, basta instalar o Hugo. O GitHub Pages usa a versão **0.173.2** neste projeto.

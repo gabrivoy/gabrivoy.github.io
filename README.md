@@ -10,6 +10,8 @@ I wanted a place where a technical note and a reflection on a book could live si
 
 [Run locally](#run-locally) · [Edit the site](#edit-the-site) · [Write a post](#write-a-post) · [Translate](#translate) · [Publish](#publish)
 
+Open the [visual identity guide](docs/identity/index.html) in a browser from your local checkout. The guide is in Portuguese and includes both themes, logos, typography and chart colors. The entire `docs/identity/` folder works offline and stays out of the Hugo build.
+
 ## Run locally
 
 [Hugo](https://gohugo.io/) reads the Markdown in `content/`, combines it with templates from `layouts/`, and writes a static site to `public/`. Hugo is the only build dependency. The Pages workflow uses version **0.173.2**.
