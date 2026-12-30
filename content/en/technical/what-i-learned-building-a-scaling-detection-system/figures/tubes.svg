@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 302" width="640" height="302">
+  <title>Cross sections of a clean and a fouled heat exchanger tube</title>
+  <style>
+    svg { color:#30392d; --paper:#eee9dc; --wall:#a8b0a0; --water:#c4d8bd; --line:#486348; --scale:#ce865c; --grain:#78442d }
+    @media (prefers-color-scheme:dark) {
+      svg { color:#e0e6d8; --paper:#2a3028; --wall:#687364; --water:#435b43; --line:#bbd8a8; --scale:#c0865c; --grain:#58351e }
+    }
+    text { font:13px system-ui,sans-serif; text-anchor:middle; fill:currentColor }
+    @media (max-width:580px) { text { font-size:19px } }
+  </style>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path stroke="currentColor" stroke-width="1.5" opacity=".65" d="M0 0V6"/>
+    </pattern>
+    <pattern id="flecks" width="19" height="23" patternUnits="userSpaceOnUse">
+      <path d="M2 4l3 1m7 5l2 -3m-8 9l-1 2m11 2h1" stroke="var(--grain)" stroke-linecap="round" stroke-width="2" opacity=".6"/>
+    </pattern>
+    <g id="tube" stroke="currentColor" stroke-width="1.6">
+      <circle r="98" fill="var(--wall)"/>
+      <circle r="98" fill="url(#hatch)"/>
+      <circle r="84" fill="var(--water)"/>
+    </g>
+    <path id="bore" d="M-56 -7Q-61 -23 -48 -31L-42 -43Q-33 -58 -13 -54Q-7 -61 6 -56L21 -53Q30 -55 35 -45L45 -41Q56 -37 54 -23Q62 -14 57 -4L60 6Q59 19 50 21L45 32Q40 40 29 38L20 46Q10 51 2 45Q-6 50 -19 44L-30 43Q-39 41 -38 34L-51 27Q-60 16 -55 7Z"/>
+  </defs>
+  <rect width="640" height="302" fill="var(--paper)" rx="6"/>
+  <text x="166" y="35">Clean tube</text>
+  <text x="474" y="35">Fouled tube</text>
+  <use href="#tube" x="166" y="159"/>
+  <g transform="translate(474 159)">
+    <use href="#tube"/>
+    <circle r="83" fill="var(--scale)"/>
+    <circle r="83" fill="url(#flecks)"/>
+    <use href="#bore" fill="var(--water)" stroke="var(--grain)" stroke-width="2"/>
+  </g>
+  <g fill="none" stroke="var(--line)" stroke-width="2">
+    <path d="M88 159h156m-148 -5l-8 5 8 5m140 -10l8 5 -8 5"/>
+    <path d="M423 159h103m-95 -5l-8 5 8 5m87 -10l8 5 -8 5"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M166 199v65m308 -40v40"/>
+  </g>
+  <circle cx="166" cy="199" r="4" fill="currentColor"/>
+  <circle cx="474" cy="224" r="4" fill="currentColor"/>
+  <text x="166" y="287">Flow passage</text>
+  <text x="474" y="287">Deposits</text>
+</svg>

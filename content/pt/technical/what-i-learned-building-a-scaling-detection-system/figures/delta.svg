@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="316" viewBox="0 0 640 316">
+<style>
+svg { color:#30392d; --ink:#486348; --rust:#a54c2a; --grid:#c5cbbd; --paper:#eee9dc }
+@media (prefers-color-scheme:dark) {
+  svg { color:#e0e6d8; --ink:#bbd8a8; --rust:#ffad80; --grid:#485345; --paper:#2a3028 }
+}
+text { fill:currentColor; font:13px system-ui,sans-serif }
+@media (max-width:580px) { text { font-size:19px } }
+.rule { stroke:var(--grid); fill:none }
+.series { fill:none; stroke:var(--ink); stroke-linejoin:round }
+.note { fill:var(--rust) }
+</style>
+<rect width="640" height="316" fill="var(--paper)" rx="6"/>
+<text x="24" y="32">Queda de pressão</text>
+<path class="series" stroke-width="2" d="M245 26h30"/>
+<text x="284" y="32">Medida</text>
+<path stroke="var(--rust)" stroke-width="2" stroke-dasharray="5 3" d="M414 26h30"/>
+<text x="453" y="32">Teórica</text>
+<path class="rule" d="M52 264H486"/><text x="40" y="269" text-anchor="end">30</text>
+<path class="rule" d="M52 174H486"/><text x="40" y="179" text-anchor="end">40</text>
+<path class="rule" d="M52 84H486"/><text x="40" y="89" text-anchor="end">50</text>
+<text x="52" y="293" text-anchor="middle">1</text>
+<text x="96" y="293" text-anchor="middle">2</text>
+<text x="140" y="293" text-anchor="middle">3</text>
+<text x="184" y="293" text-anchor="middle">4</text>
+<text x="228" y="293" text-anchor="middle">5</text>
+<text x="272" y="293" text-anchor="middle">6</text>
+<text x="316" y="293" text-anchor="middle">7</text>
+<text x="360" y="293" text-anchor="middle">8</text>
+<text x="404" y="293" text-anchor="middle">9</text>
+<text x="448" y="293" text-anchor="middle">10</text>
+<text x="610" y="293" text-anchor="end">Dia</text>
+<polygon fill="var(--ink)" opacity=".12" points="52,227.2 96,188.7 140,209.1 184,192.2 228,175.2 272,184.9 316,150.9 360,145.5 404,108.5 448,84.0 448,174.0 404,180.5 360,199.5 316,186.9 272,211.9 228,193.2 184,205.7 140,218.1 96,199.5 52,236.2"/>
+<polyline class="series" stroke-width="2.5" points="52,227.2 96,188.7 140,209.1 184,192.2 228,175.2 272,184.9 316,150.9 360,145.5 404,108.5 448,84.0"/>
+<polyline fill="none" stroke="var(--rust)" stroke-width="2.5" stroke-dasharray="6 4" points="52,236.2 96,199.5 140,218.1 184,205.7 228,193.2 272,211.9 316,186.9 360,199.5 404,180.5 448,174.0"/>
+<circle cx="448" cy="84" r="4" fill="var(--ink)"/>
+<circle cx="448" cy="174" r="4" fill="var(--rust)"/>
+<path d="M476 84h10v90h-10" stroke="currentColor" fill="none"/>
+<text x="500" y="122">50 − 40</text>
+<text x="500" y="149">= 10 unidades</text>
+</svg>

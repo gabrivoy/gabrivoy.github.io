@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="544" viewBox="0 0 640 544">
+<style>
+svg { color:#30392d; --ink:#486348; --rust:#a54c2a; --grid:#c5cbbd; --paper:#eee9dc }
+@media (prefers-color-scheme:dark) {
+  svg { color:#e0e6d8; --ink:#bbd8a8; --rust:#ffad80; --grid:#485345; --paper:#2a3028 }
+}
+text { fill:currentColor; font:13px system-ui,sans-serif }
+@media (max-width:580px) { text { font-size:19px } }
+.rule { stroke:var(--grid); fill:none }
+.series { fill:none; stroke:var(--ink); stroke-linejoin:round }
+.note { fill:var(--rust) }
+</style>
+<rect width="640" height="544" fill="var(--paper)" rx="6"/>
+<text x="22" y="32">Excess pressure drop</text>
+<path class="series" stroke-width="3" d="M320 26h34"/>
+<text x="366" y="32">3-day mean</text>
+<path stroke="var(--rust)" stroke-width="3" stroke-dasharray="6 4" d="M475 26h34"/>
+<text x="520" y="32">7-day mean</text>
+<path class="rule" d="M52 225h560"/><text x="42" y="231" text-anchor="end">0</text>
+<path class="rule" d="M52 165h560"/><text x="42" y="171" text-anchor="end">10</text>
+<path class="rule" d="M52 105h560"/><text x="42" y="111" text-anchor="end">20</text>
+<polyline fill="none" stroke="currentColor" opacity=".5" points="52,225.0 92,225.0 132,211.7 172,147.0 212,130.2 252,206.1 292,122.9 332,187.6 372,123.3 412,187.5 452,177.6 492,167.8 532,65.8 572,149.5 612,206.3"/>
+<polyline fill="none" stroke="var(--ink)" stroke-width="2.5" points="52,221.7 92,221.7 132,220.6 172,194.5 212,162.9 252,161.1 292,153.1 332,172.2 372,144.6 412,166.1 452,162.8 492,177.6 532,137.1 572,127.7 612,140.5"/>
+<polyline fill="none" stroke="var(--rust)" stroke-width="2.5" stroke-dasharray="6 4" points="52,195.3 92,206.0 132,204.1 172,198.9 212,197.0 252,194.3 292,181.1 332,175.8 372,161.2 412,157.8 452,162.2 492,167.5 532,147.5 572,151.3 612,154.0"/>
+<g transform="translate(0 244)">
+<text x="22" y="32">3-day mean minus 7-day mean</text>
+<text x="614" y="32" text-anchor="end">Simulated days</text>
+<rect x="194" y="52" width="196" height="202" fill="var(--ink)" opacity=".14"/>
+<rect x="514" y="52" width="116" height="202" fill="var(--ink)" opacity=".14"/>
+<path class="rule" d="M52 243h560"/><text x="42" y="249" text-anchor="end">-4</text>
+<path class="rule" d="M52 209h560"/><text x="42" y="215" text-anchor="end">-2</text>
+<path class="rule" d="M52 175h560"/><text x="42" y="181" text-anchor="end">0</text>
+<path class="rule" d="M52 141h560"/><text x="42" y="147" text-anchor="end">2</text>
+<path class="rule" d="M52 107h560"/><text x="42" y="113" text-anchor="end">4</text>
+<path class="rule" d="M52 73h560"/><text x="42" y="79" text-anchor="end">6</text>
+<path d="M52 149.5h560" stroke="var(--rust)" stroke-width="2" stroke-dasharray="6 4"/><text x="65" y="134" class="note">1.5</text><polyline class="series" stroke-width="3" points="52,249.8 92,219.4 132,221.6 172,162.7 212,78.5 252,80.9 292,95.5 332,164.9 372,127.8 412,198.7 452,176.8 492,203.6 532,145.4 572,108.1 612,136.9"/>
+<circle cx="52" cy="249.8" r="4" fill="var(--ink)"/>
+<text x="52" y="280" text-anchor="middle">834</text>
+<circle cx="92" cy="219.4" r="4" fill="var(--ink)"/>
+<circle cx="132" cy="221.6" r="4" fill="var(--ink)"/>
+<text x="132" y="280" text-anchor="middle">836</text>
+<circle cx="172" cy="162.7" r="4" fill="var(--ink)"/>
+<circle cx="212" cy="78.5" r="4" fill="var(--ink)"/>
+<text x="212" y="280" text-anchor="middle">838</text>
+<circle cx="252" cy="80.9" r="4" fill="var(--ink)"/>
+<circle cx="292" cy="95.5" r="4" fill="var(--ink)"/>
+<text x="292" y="280" text-anchor="middle">840</text>
+<circle cx="332" cy="164.9" r="4" fill="var(--ink)"/>
+<circle cx="372" cy="127.8" r="4" fill="var(--ink)"/>
+<text x="372" y="280" text-anchor="middle">842</text>
+<circle cx="412" cy="198.7" r="4" fill="var(--ink)"/>
+<circle cx="452" cy="176.8" r="4" fill="var(--ink)"/>
+<text x="452" y="280" text-anchor="middle">844</text>
+<circle cx="492" cy="203.6" r="4" fill="var(--ink)"/>
+<circle cx="532" cy="145.4" r="4" fill="var(--ink)"/>
+<text x="532" y="280" text-anchor="middle">846</text>
+<circle cx="572" cy="108.1" r="4" fill="var(--ink)"/>
+<circle cx="612" cy="136.9" r="4" fill="var(--ink)"/>
+<text x="612" y="280" text-anchor="middle">848</text>
+</g>
+</svg>

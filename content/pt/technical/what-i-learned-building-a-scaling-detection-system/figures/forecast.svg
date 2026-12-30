@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="274" viewBox="0 0 640 274">
+<style>
+svg { color:#30392d; --ink:#486348; --rust:#a54c2a; --grid:#c5cbbd; --paper:#eee9dc }
+@media (prefers-color-scheme:dark) {
+  svg { color:#e0e6d8; --ink:#bbd8a8; --rust:#ffad80; --grid:#485345; --paper:#2a3028 }
+}
+text { fill:currentColor; font:13px system-ui,sans-serif }
+@media (max-width:580px) { text { font-size:19px } }
+.rule { stroke:var(--grid); fill:none }
+.series { fill:none; stroke:var(--ink); stroke-linejoin:round }
+.note { fill:var(--rust) }
+</style>
+<rect width="640" height="274" fill="var(--paper)" rx="6"/>
+<text x="24" y="35">Prever um alarme</text>
+<path class="rule" d="M60 72H580M60 201H580M400 51V218" stroke-dasharray="4 4"/>
+<path class="series" stroke-width="4" d="M60 72H376M60 201H400"/>
+<path stroke="var(--rust)" stroke-width="3" d="M400 201H580"/>
+<g fill="var(--rust)"><circle cx="400" cy="72" r="5"/><circle cx="580" cy="201" r="5"/></g>
+<text x="60" y="105">14 dias anteriores</text>
+<text x="400" y="105" text-anchor="middle" class="note">Alarme hoje?</text>
+<text x="24" y="164">Prever a variação da pressão</text>
+<text x="60" y="237">Leituras disponíveis</text>
+<text x="400" y="237" text-anchor="middle">Hoje</text>
+<text x="580" y="237" text-anchor="end" class="note">Dia +7</text>
+</svg>

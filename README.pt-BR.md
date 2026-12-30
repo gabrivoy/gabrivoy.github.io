@@ -49,6 +49,15 @@ Abra a página em [português](http://localhost:1313/pt/) ou [inglês](http://lo
 
 ## Escrever um texto
 
+Crie uma branch por artigo a partir da `main`. Use `technical-AAAAMMDD-slug` ou `personal-AAAAMMDD-slug` com a data de início da escrita em São Paulo. Use o mesmo slug em minúsculas e com hífens na pasta do artigo. A data de publicação pode mudar sem afetar a URL.
+
+```sh
+git switch main
+git switch -c technical-20261229-meu-texto
+```
+
+Mantenha `index.md`, a pasta opcional `figures/` e os exemplos para download juntos em `content/pt/technical/meu-texto/` ou no idioma e seção correspondentes. Todo arquivo dessa pasta pode ser publicado. Guarde notas privadas em `_notes/`, que o Git ignora. Mesmo rascunhos ficam visíveis em uma branch pública.
+
 1. **Crie um rascunho.** Escolha um dos comandos e substitua `meu-texto` por um nome curto para a URL. O primeiro comando cria uma página em `/pt/technical/meu-texto/`.
 
    ```sh

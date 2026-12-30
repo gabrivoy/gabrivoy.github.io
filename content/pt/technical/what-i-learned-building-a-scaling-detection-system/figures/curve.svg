@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="328" viewBox="0 0 640 328">
+<style>
+svg { color:#30392d; --ink:#486348; --rust:#a54c2a; --grid:#c5cbbd; --paper:#eee9dc }
+@media (prefers-color-scheme:dark) {
+  svg { color:#e0e6d8; --ink:#bbd8a8; --rust:#ffad80; --grid:#485345; --paper:#2a3028 }
+}
+text { fill:currentColor; font:13px system-ui,sans-serif }
+@media (max-width:580px) { text { font-size:19px } }
+.rule { stroke:var(--grid); fill:none }
+.series { fill:none; stroke:var(--ink); stroke-linejoin:round }
+.note { fill:var(--rust) }
+</style>
+<rect width="640" height="328" fill="var(--paper)" rx="6"/>
+<text x="24" y="32">Queda de pressão</text>
+<path class="rule" d="M372 150V270M52 270H432" stroke-dasharray="4 3"/>
+<polygon fill="var(--ink)" opacity=".18" points="52,212.8 72,207.3 92,201.7 112,196.0 132,190.4 152,184.6 172,178.8 192,173.0 212,167.1 232,161.1 252,155.1 272,149.0 292,142.9 312,136.8 332,130.6 352,124.3 372,118.0 392,111.6 412,105.2 432,98.8 432,166.3 412,171.5 392,176.8 372,182.0 352,187.2 332,192.3 312,197.4 292,202.4 272,207.4 252,212.4 232,217.3 212,222.1 192,227.0 172,231.8 152,236.5 132,241.2 112,245.9 92,250.5 72,255.0 52,259.6"/>
+<polyline fill="none" stroke="var(--rust)" stroke-width="2" points="52,236.2 72,231.2 92,226.1 112,221.0 132,215.8 152,210.6 172,205.3 192,200.0 212,194.6 232,189.2 252,183.7 272,178.2 292,172.7 312,167.1 332,161.4 352,155.7 372,150.0 392,144.2 412,138.4 432,132.5"/>
+<g fill="currentColor" opacity=".65" stroke="var(--paper)"><circle cx="172.0" cy="197.3" r="4"/><circle cx="292.0" cy="163.1" r="4"/><circle cx="232.0" cy="181.2" r="4"/><circle cx="272.0" cy="166.2" r="4"/><circle cx="312.0" cy="151.1" r="4"/><circle cx="252.0" cy="159.7" r="4"/><circle cx="332.0" cy="129.4" r="4"/><circle cx="292.0" cy="124.7" r="4"/><circle cx="352.0" cy="91.7" r="4"/></g>
+<path d="M372 70V118" stroke="var(--ink)" stroke-width="3"/>
+<path d="M372 118V150" stroke="var(--rust)" stroke-width="3"/>
+<path stroke="currentColor" fill="none" d="M364 118H380M382 70H453M382 118H453M382 150H453" stroke-width="1.2"/>
+<circle cx="372" cy="70" r="5" fill="var(--ink)"/>
+<circle cx="372" cy="150" r="5" fill="var(--rust)"/>
+<text x="465" y="76">Medida · 50</text>
+<text x="465" y="124">Limite · 44</text>
+<text x="465" y="156">Teórica · 40</text>
+<text x="355" y="65" text-anchor="end">Dia 10</text>
+<text x="172" y="296" text-anchor="middle">90%</text>
+<text x="272" y="296" text-anchor="middle">95%</text>
+<text x="372" y="296" text-anchor="middle">100%</text>
+<text x="72" y="296" text-anchor="middle">85%</text>
+<text x="242" y="319" text-anchor="middle">Vazão relativa à de projeto</text>
+</svg>
