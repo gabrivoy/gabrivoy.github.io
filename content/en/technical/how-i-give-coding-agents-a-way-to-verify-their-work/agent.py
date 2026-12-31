@@ -1,4 +1,5 @@
 import json
+import re
 from typing import Literal, TypedDict
 from urllib.request import Request, urlopen
 
@@ -62,17 +63,31 @@ def decide(message, current, endpoint, lf):
         return {"decision": decision, "usage": usage}
 
 
-def plan(decision, current):
+def explicit_time(message):
+    times = re.findall(
+        r"(?<![\w:])(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*([ap])\.?m\b", message, re.I
+    )
+    if len(times) == 1:
+        hour, minute, period = times[0]
+        hour = int(hour) % 12 + (12 if period.lower() == "p" else 0)
+        return f"{hour:02d}:{minute or '00'}"
+
+
+def plan(decision, current, message=""):
     intent = decision["intent"]
     if intent in ("none", "list"):
         return {"name": "list_events" if intent == "list" else "none", "args": {}}
+    if intent == "move" and not current.get("id"):
+        return {"name": "clarify", "args": {}}
     args = current.copy() if intent == "move" else {}
     for field in ("person", "day", "time"):
         if decision[field]:
             args[field] = decision[field]
+    if time := explicit_time(message):
+        args["time"] = time
     if not all(args.get(key) for key in ("person", "day", "time")):
         return {"name": "clarify", "args": {}}
-    return {"name": "reschedule_event" if "id" in args else "create_event", "args": args}
+    return {"name": "reschedule_event" if intent == "move" else "create_event", "args": args}
 
 
 def build(checkpointer, interpret, lf):
@@ -80,7 +95,11 @@ def build(checkpointer, interpret, lf):
         return interpret(state["message"], state.get("current", {}))
 
     def route(state):
-        inputs = {"decision": state["decision"], "current": state.get("current", {})}
+        inputs = {
+            "decision": state["decision"],
+            "current": state.get("current", {}),
+            "message": state["message"],
+        }
         with lf.start_as_current_observation(name="select tool", input=inputs) as span:
             call = plan(**inputs)
             span.update(output=call)
@@ -95,7 +114,7 @@ def build(checkpointer, interpret, lf):
         result = interrupt(state["call"])
         if name == "list_events":
             return {"reply": json.dumps(result)}
-        fields = ("person", "day", "time")
+        fields = ("id", "person", "day", "time")
         current = {key: result[key] for key in fields}
         return {
             "current": current,
