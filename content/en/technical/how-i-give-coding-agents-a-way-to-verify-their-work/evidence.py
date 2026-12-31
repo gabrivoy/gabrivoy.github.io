@@ -19,7 +19,7 @@ def read_trace(trace):
         raise SystemExit("Use make inspect TRACE=<32-character trace ID>")
     env = dict(line.split("=", 1) for line in (HOME / "lab.env").read_text().splitlines())
     auth = (env["LAB_PUBLIC"], env["LAB_SECRET"])
-    query = f'{{service_name="calendar-trial"}} |= "{trace}"'
+    query = f'{{service_name="calendar"}} |= "{trace}"'
     logs = requests.get(
         LOGS + "/loki/api/v1/query_range", params={"query": query, "since": "30d"}, timeout=15
     )

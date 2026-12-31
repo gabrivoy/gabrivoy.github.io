@@ -35,6 +35,18 @@
       "intent": "move",
       "tool": "reschedule_event",
       "events": [["evt-1", "Ana", "Monday", "09:00"]]
+    },
+    "reported": {
+      "initial": {
+        "input": "Schedule a meeting with Leo for Thursday at 2 PM.",
+        "intent": "create",
+        "tool": "create_event",
+        "events": [["evt-1", "Leo", "Thursday", "14:00"]]
+      },
+      "input": "Actually, make that 3 PM.",
+      "intent": "move",
+      "tool": "reschedule_event",
+      "events": [["evt-1", "Leo", "Thursday", "15:00"]]
     }
   }
 }

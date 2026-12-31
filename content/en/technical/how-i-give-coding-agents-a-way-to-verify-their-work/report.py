@@ -19,7 +19,7 @@ def main():
     with SqliteSaver.from_conn_string(str(HOME / "state.sqlite")) as saver:
         graph = build(saver, partial(decide, endpoint=OLLAMA, lf=lf), lf)
         for number, message in enumerate(MESSAGES, 1):
-            meta = dict(request_id=uuid.uuid4().hex[:12], turn=str(number), version="app")
+            meta = {"request_id": uuid.uuid4().hex[:12], "turn": str(number), "version": "app"}
             with (
                 lf.start_as_current_observation(
                     name="calendar.turn", as_type="agent", input=message, metadata=meta
@@ -32,7 +32,7 @@ def main():
                 emit(
                     dict(
                         meta,
-                        service="calendar-trial",
+                        service="calendar",
                         session_id=thread,
                         trace_id=lf.get_current_trace_id(),
                         model=MODEL,

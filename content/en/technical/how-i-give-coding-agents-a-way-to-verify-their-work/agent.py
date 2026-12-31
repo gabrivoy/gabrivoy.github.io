@@ -65,7 +65,7 @@ def decide(message, current, endpoint, lf):
 
 def explicit_time(message):
     times = re.findall(
-        r"(?<![\w:])(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*([ap])\.?m\b", message, re.I
+        r"(?<![\w:])(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*([ap])\.?m\b", message, re.IGNORECASE
     )
     if len(times) == 1:
         hour, minute, period = times[0]
@@ -90,7 +90,7 @@ def plan(decision, current, message=""):
     return {"name": "reschedule_event" if intent == "move" else "create_event", "args": args}
 
 
-def build(checkpointer, interpret, lf):
+def build(checkpointer, interpret, lf, *, planner=plan, fields=("id", "person", "day", "time")):
     def classify(state):
         return interpret(state["message"], state.get("current", {}))
 
@@ -101,7 +101,7 @@ def build(checkpointer, interpret, lf):
             "message": state["message"],
         }
         with lf.start_as_current_observation(name="select tool", input=inputs) as span:
-            call = plan(**inputs)
+            call = planner(**inputs)
             span.update(output=call)
             return {"call": call}
 
@@ -114,7 +114,6 @@ def build(checkpointer, interpret, lf):
         result = interrupt(state["call"])
         if name == "list_events":
             return {"reply": json.dumps(result)}
-        fields = ("id", "person", "day", "time")
         current = {key: result[key] for key in fields}
         return {
             "current": current,

@@ -12,7 +12,7 @@ COMPOSE = docker compose --env-file "$(CALENDAR_HOME)/lab.env"
 PYTHON = uv run --python 3.12 --with-requirements requirements.txt python
 REPEAT ?= 3
 
-.PHONY: up down login model pull probe report logs inspect
+.PHONY: up down login model pull before after both probe report logs inspect
 up:
 	python3 setup_lab.py
 	$(COMPOSE) up -d
@@ -35,9 +35,11 @@ login:
 	@echo demo@example.com
 	@sed -n 's/^LAB_PASSWORD=//p' "$(CALENDAR_HOME)/lab.env"
 
-probe:
+probe: after
+
+before after both:
 	@curl -fs "$(CALENDAR_OLLAMA)/api/tags" | grep -q 'qwen3:4b-instruct' || { echo "Run make model in another terminal, then make pull if needed."; exit 1; }
-	$(PYTHON) probe.py --repeat $(REPEAT) $(if $(ONLY),--only $(ONLY))
+	$(PYTHON) probe.py $@ --repeat $(REPEAT) $(if $(ONLY),--only $(ONLY))
 
 inspect:
 	@$(PYTHON) evidence.py "$(TRACE)"
@@ -46,4 +48,8 @@ report:
 	@$(PYTHON) report.py
 
 logs:
-	@curl -fsSG http://127.0.0.1:3101/loki/api/v1/query_range --data-urlencode 'query={service_name="calendar-trial"}' --data-urlencode 'since=24h' --data-urlencode 'limit=500' | python3 -c 'import sys,json; print("\n".join(line for s in json.load(sys.stdin)["data"]["result"] for _,line in s["values"]))'
+	@curl -fsSG http://127.0.0.1:3101/loki/api/v1/query_range --data-urlencode 'query={service_name="calendar"}' --data-urlencode 'since=24h' --data-urlencode 'limit=500' | python3 -c 'import sys,json; print("\n".join(line for s in json.load(sys.stdin)["data"]["result"] for _,line in s["values"]))'
+
+.PHONY: control clocks
+control clocks:
+	@$(PYTHON) controls.py $@

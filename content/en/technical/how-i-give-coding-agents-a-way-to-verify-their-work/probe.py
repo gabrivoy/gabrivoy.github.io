@@ -10,6 +10,7 @@ from urllib.request import Request, urlopen
 from langfuse import Langfuse, propagate_attributes
 from langgraph.checkpoint.sqlite import SqliteSaver
 
+import baseline
 from agent import MODEL, Calendar, build, decide, turn
 
 HOME = Path(os.environ["CALENDAR_HOME"])
@@ -38,7 +39,7 @@ def emit(event):
     line = json.dumps(event, ensure_ascii=False)
     with (HOME / "events.jsonl").open("a") as file:
         file.write(line + "\n")
-    labels = {"service_name": "calendar-trial", "version": event["version"]}
+    labels = {"service_name": "calendar", "version": event["version"]}
     payload = {"streams": [{"stream": labels, "values": [[str(stamp), line]]}]}
     req = Request(
         LOGS + "/loki/api/v1/push",
@@ -67,7 +68,7 @@ def run_turn(lf, graph, calendar, thread, spec, number, **labels):
         trace = lf.get_current_trace_id()
         event = dict(
             meta,
-            service="calendar-trial",
+            service="calendar",
             session_id=thread,
             trace_id=trace,
             model=MODEL,
@@ -117,44 +118,57 @@ def run(args):
     if not lf.auth_check():
         raise RuntimeError("Check local Langfuse initialization")
     run_id = uuid.uuid4().hex[:10]
+    start_ms = time.time_ns() // 1_000_000 - 1000
     print(f"Run {run_id} · {MODEL} · {args.repeat} repetitions")
     scenarios = [args.only] if args.only else SUITE["followups"]
-    totals = {s: 0 for s in scenarios}
+    versions = ["before", "after"] if args.version == "both" else [args.version]
+    totals = {(v, s): 0 for v in versions for s in scenarios}
     try:
         with SqliteSaver.from_conn_string(str(HOME / "state.sqlite")) as saver:
-            graph = build(saver, partial(decide, endpoint=OLLAMA, lf=lf), lf)
+            interpret = partial(decide, endpoint=OLLAMA, lf=lf)
+            original = {"planner": baseline.plan, "fields": baseline.FIELDS}
+            graphs = {
+                v: build(saver, interpret, lf, **(original if v == "before" else {}))
+                for v in versions
+            }
             for i in range(1, args.repeat + 1):
                 for scenario in scenarios:
-                    thread = f"{run_id}-{scenario}-{i}"
-                    print(thread)
-                    calendar = Calendar()
-                    results = []
-                    for number, spec in enumerate(
-                        [SUITE["initial"], SUITE["followups"][scenario]], 1
-                    ):
-                        results.append(
-                            run_turn(
-                                lf,
-                                graph,
-                                calendar,
-                                thread,
-                                spec,
-                                number,
-                                version="dev",
-                                scenario=scenario,
-                                run_id=run_id,
+                    followup = SUITE["followups"][scenario]
+                    initial = followup.get("initial", SUITE["initial"])
+                    for version, graph in graphs.items():
+                        thread = f"{run_id}-{version}-{scenario}-{i}"
+                        print(thread)
+                        calendar = Calendar()
+                        results = []
+                        for number, spec in enumerate([initial, followup], 1):
+                            results.append(
+                                run_turn(
+                                    lf,
+                                    graph,
+                                    calendar,
+                                    thread,
+                                    spec,
+                                    number,
+                                    version=version,
+                                    scenario=scenario,
+                                    run_id=run_id,
+                                )
                             )
-                        )
-                    totals[scenario] += all(results)
+                        totals[version, scenario] += all(results)
     finally:
         lf.flush()
-    for scenario, passes in totals.items():
-        print(f"{scenario:14} {passes}/{args.repeat}")
-    return int(any(n != args.repeat for n in totals.values()))
+    for (version, scenario), passes in totals.items():
+        print(f"{version:7} {scenario:14} {passes}/{args.repeat}")
+    end_ms = time.time_ns() // 1_000_000 + 1000
+    print(
+        f"http://localhost:3000/d/calendar/calendar-probes?var-run={run_id}&from={start_ms}&to={end_ms}"
+    )
+    return int(any(n != args.repeat for (v, _), n in totals.items() if v == versions[-1]))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("version", choices=["before", "after", "both"])
     parser.add_argument("--only", choices=SUITE["followups"])
     parser.add_argument("--repeat", type=int, default=3)
     args = parser.parse_args()

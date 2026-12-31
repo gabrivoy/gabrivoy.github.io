@@ -330,7 +330,7 @@
     },
     {
       "id": 7,
-      "title": "Rescheduling · second turn",
+      "title": "Reported conversation · second turn",
       "type": "table",
       "gridPos": {
         "x": 0,
@@ -345,7 +345,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "{service_name=\"calendar\"} | json run_id,turn,scenario,passed,duration_ms | run_id=~\"${run:raw}\" | turn=\"2\" | scenario=\"reschedule\"",
+          "expr": "{service_name=\"calendar\"} | json run_id,turn,scenario,passed,duration_ms | run_id=~\"${run:raw}\" | turn=\"2\" | scenario=\"reported\"",
           "queryType": "range"
         }
       ],
