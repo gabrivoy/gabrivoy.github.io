@@ -1,0 +1,40 @@
+{
+  "initial": {
+    "input": "Schedule a meeting with Ana for Friday at 9 AM.",
+    "intent": "create",
+    "tool": "create_event",
+    "events": [["evt-1", "Ana", "Friday", "09:00"]]
+  },
+  "followups": {
+    "reschedule": {
+      "input": "Actually, make it 10.",
+      "intent": "move",
+      "tool": "reschedule_event",
+      "events": [["evt-1", "Ana", "Friday", "10:00"]]
+    },
+    "another": {
+      "input": "Also schedule a meeting with Pedro for Friday at 10 AM.",
+      "intent": "create",
+      "tool": "create_event",
+      "events": [["evt-1", "Ana", "Friday", "09:00"], ["evt-2", "Pedro", "Friday", "10:00"]]
+    },
+    "lookup": {
+      "input": "What time is my meeting?",
+      "intent": "list",
+      "tool": "list_events",
+      "events": [["evt-1", "Ana", "Friday", "09:00"]]
+    },
+    "withdraw": {
+      "input": "Never mind. Leave the calendar as it is.",
+      "intent": "none",
+      "tool": "none",
+      "events": [["evt-1", "Ana", "Friday", "09:00"]]
+    },
+    "move-day": {
+      "input": "Move it to Monday.",
+      "intent": "move",
+      "tool": "reschedule_event",
+      "events": [["evt-1", "Ana", "Monday", "09:00"]]
+    }
+  }
+}
